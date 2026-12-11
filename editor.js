@@ -106,7 +106,7 @@ function read() {
 
 function render() {
   frameRequested=false;
-  el('postage-amount').hidden=value('postage-kind')==='priceless';
+  el('postage-amount').hidden=el('postage-kind').value==='priceless';
   syncMenu();
   const item=read();
   el('route-fields').hidden=item.category!==0;
