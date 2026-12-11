@@ -30,18 +30,10 @@ function movieSubject(source) {
   }
   return subjectState;
 }
-const journalSample = '一趟充滿溫情的家庭之旅。\n見到大姨媽精神很好，\n心裡也跟著踏實了。';
-const postalSample = '親愛的家人：\n今天回斗六探視大姨媽，\n一家人相聚的時光特別珍貴。\n平安、健康、常相見！';
-const letters = new Map([[0,journalSample],[2,postalSample]]);
-let activeLetter = null;
-
-function syncLetter() {
-  const layout=el('layout').selectedIndex;
-  if(el('template').selectedIndex!==2||!letters.has(layout)||activeLetter===layout)return;
-  if(activeLetter!==null)letters.set(activeLetter,el('letter').value);
-  activeLetter=layout;
-  el('letter').value=letters.get(layout);
-}
+el('clear-letter').onclick=()=>{
+  for(const id of ['letter','to','from'])el(id).value='';
+  scheduleRender();
+};
 
 for (const index of dishIndexes) {
   const row = document.createElement('div');
@@ -105,7 +97,7 @@ function read() {
     category,layout,photo,place,date,dishes,total,
     title:value('title')||place,note:value('note'),meta:[place,date].filter(Boolean).join(' · '),
     departure:value('departure'),arrival:value('arrival'),
-    postage:el('postage').validity.valid?value('postage'):'',
+    postage:value('postage-kind')==='priceless'?'無價':el('postage').validity.valid?value('postage'):'',
     letter:value('letter'),to:value('to'),from:value('from'),restaurant:value('restaurant'),
     style:el('style').selectedIndex,fit:value('fit'),zoom:Number(value('zoom'))/100,
     x:Number(value('x'))/100,y:Number(value('y'))/100,
@@ -114,7 +106,7 @@ function read() {
 
 function render() {
   frameRequested=false;
-  syncLetter();
+  el('postage-amount').hidden=value('postage-kind')==='priceless';
   syncMenu();
   const item=read();
   el('route-fields').hidden=item.category!==0;
