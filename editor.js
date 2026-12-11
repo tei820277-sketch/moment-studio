@@ -144,6 +144,7 @@ function render() {
 }
 
 function scheduleRender() {
+  el('export-result').hidden=true;
   if(frameRequested)return;
   frameRequested=true;
   requestAnimationFrame(render);
@@ -165,6 +166,9 @@ section.addEventListener('change',scheduleRender);
 
 function load(src,cleanup) {
   const token=++sequence;
+  photo=null;
+  el('png').disabled=el('jpg').disabled=true;
+  scheduleRender();
   const image=new Image();
   function settle() {
     cleanup?.();
@@ -208,15 +212,22 @@ function save(type) {
   if(!photo||!resourcesReady)return;
   render();
   if(el('png').disabled)return;
-  canvas.toBlob(blob=>{
-    if(!blob){el('status').textContent='輸出失敗';return;}
-    const url=URL.createObjectURL(blob);
-    const link=document.createElement('a');
-    link.href=url;link.download='MOMENT.'+(type==='image/png'?'png':'jpg');
-    document.body.append(link);link.click();link.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),30000);
-    el('status').textContent='已建立圖片，請查看瀏覽器下載。';
-  },type,.95);
+  const format=type==='image/png'?'png':'jpg';
+  const message=el('export-message');
+  try {
+    const url=canvas.toDataURL(type,.95);
+    if(!url.startsWith('data:'+type+';base64,'))throw Error('Image output unavailable');
+    el('export-image').src=url;
+    const link=el('export-download');
+    link.href=url;link.download='MOMENT.'+format;
+    link.textContent='下載 '+(format==='png'?'PNG':'JPEG');
+    el('export-result').hidden=false;
+    message.textContent='';
+    el('export-result').scrollIntoView({block:'start'});
+  } catch {
+    el('export-result').hidden=true;
+    message.textContent='成品產生失敗，請試另一種格式或改用手機瀏覽器。';
+  }
 }
 el('png').onclick=()=>save('image/png');
 el('jpg').onclick=()=>save('image/jpeg');
