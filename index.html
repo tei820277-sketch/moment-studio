@@ -48,13 +48,15 @@ h1,h2{margin-top:0}
 <label>到著站<input id="arrival" maxlength="16"></label>
 </fieldset>
 <fieldset id="postage-fields" hidden><legend>紀念面額</legend>
-<label>新臺幣<input id="postage" type="number" inputmode="numeric" min="0" max="9999" step="1" value="35"></label>
+<label>郵資<select id="postage-kind"><option value="amount">新臺幣</option><option value="priceless">無價（友情無價）</option></select></label>
+<label id="postage-amount">新臺幣金額<input id="postage" type="number" inputmode="numeric" min="0" max="9999" step="1" value="35"></label>
 </fieldset>
 <fieldset id="letter-fields" hidden><legend>明信片信件</legend>
-<label>信件內容<textarea id="letter" rows="4" maxlength="96" placeholder="在這裡輸入或貼上信件，最多 96 字"></textarea></label>
+<label>信件內容<textarea id="letter" autocomplete="off" rows="4" maxlength="96" placeholder="在這裡輸入或貼上信件，最多 96 字"></textarea></label>
+<button id="clear-letter" type="button">清除信件</button>
 <div id="postal-address" hidden>
-<label>收件人<input id="to" maxlength="24" value="親愛的家人"></label>
-<label>寄件人<input id="from" maxlength="24" value="我們一家"></label>
+<label>收件人<input id="to" maxlength="24" autocomplete="off"></label>
+<label>寄件人<input id="from" maxlength="24" autocomplete="off"></label>
 </div>
 </fieldset>
 <fieldset id="receipt-fields" hidden><legend>用餐明細</legend>
@@ -85,8 +87,8 @@ h1,h2{margin-top:0}
 </article>
 </main>
 <script src="approved-layouts.js?v=18-10"></script>
-<script src="compositor.js?v=18-10"></script>
+<script src="compositor.js?v=18-10-letter1"></script>
 <script src="subjects.js?v=18-07"></script>
-<script src="editor.js?v=18-wx1"></script>
+<script src="editor.js?v=18-wx1-letter1"></script>
 </body>
 </html>
