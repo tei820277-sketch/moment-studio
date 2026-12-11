@@ -226,10 +226,10 @@ window.MomentStudio = (() => {
       text(item.note,k===0?285:55,735,29,ink,374,k===0?'center':'left',hand);
       if(k===0 && item.postage){
         circle(568,754,70,'#803e33');
-        text('NT$',568,727,20,cream,101,'center');
-        text(item.postage,568,773,53,cream,110,'center');
+        if(item.postage!=='無價')text('NT$',568,727,20,cream,101,'center');
+        text(item.postage,568,item.postage==='無價'?754:773,53,cream,110,'center');
       } else if(item.postage) {
-        text('NT$',526,80,21,ink,65,'right');
+        if(item.postage!=='無價')text('NT$',526,80,21,ink,65,'right');
         text(item.postage,659,79,58,ink,126,'right');
       }
       if(k===0)postmark(192,808,47,ink);
@@ -537,7 +537,7 @@ window.MomentStudio = (() => {
       }
       const en=station=>({'台北':'TAIPEI','臺北':'TAIPEI','斗六':'DOULIU'})[station];
       const values={...item,departEn:en(item.departure),arriveEn:en(item.arrival),
-        currency:item.postage?'NT$':'',restaurant:item.restaurant||['復古食堂','拾光咖啡','歡聚食刻'][item.layout]};
+        currency:item.postage&&item.postage!=='無價'?'NT$':'',restaurant:item.restaurant||['復古食堂','拾光咖啡','歡聚食刻'][item.layout]};
       if(item.category===4&&item.layout===0)instantHandwriting(layout);
       else {
         for(const [key,[fx,fy,sz,width,align='left',font='serif',fixed]] of Object.entries(layout.fields)){
