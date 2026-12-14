@@ -2,26 +2,26 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#173d35;font:16px system-ui;--g:#16493c}header{background:#103d33;color:#fff;padding:18px 5%;display:flex;align-items:center;gap:16px}strong{letter-spacing:3px}small{font-size:13px;color:#63736c}header small{margin-left:auto;color:#ffdf95}main{max-width:1020px;display:grid;grid-template-columns:46% 54%;margin:28px auto;padding:0 18px;gap:0}section{padding:24px;background:white;border-radius:0 22px 22px 0}article{background:#e5e7dc;border-radius:22px 0 0 22px;padding:22px;align-self:start;position:sticky;top:10px;text-align:center}canvas{max-height:65vh;max-width:100%;display:block;margin:auto;box-shadow:0 10px 24px #162b2326}h2{font-size:19px;margin:0 0 12px}p{margin:9px 0}hr{border:none;border-top:1px solid #e9e6da;margin:20px 0}button,input,select,.btn{color:inherit;border:1px solid #d5dcd4;border-radius:11px;padding:10px;background:white;font:inherit;min-width:0}button,.btn{cursor:pointer;text-align:center}button:hover,.btn:hover{border-color:var(--g)}.dark{background:var(--g);color:white;border:0;font-weight:600}button:disabled{opacity:.45}.row{display:flex;align-items:center;gap:8px;margin:10px 0}.grow,select{flex:1}input[type=range]{accent-color:#22644f;padding:0;width:100px}#strip{display:flex;overflow:auto;gap:7px;padding:5px 3px}#strip button{position:relative;padding:0;flex:none;border:0;overflow:hidden}#strip img{display:block;width:65px;height:79px;object-fit:cover}#strip span{position:absolute;left:4px;bottom:4px;background:#102b25ce;color:white;font-size:12px;padding:1px 6px;border-radius:7px}#strip .on{outline:3px solid #b77a30;outline-offset:1px}#save{width:100%;padding:14px}#msg{font-size:14px;color:#804923}video{width:100%;max-height:52vh}a{display:block;min-height:48px;line-height:48px;text-align:center;background:#16493c;color:white;border-radius:12px;text-decoration:none}#clock{font:14px monospace}fieldset{border:none;margin:0;padding:0;min-width:0}section,article{min-width:0} @media(max-width:720px){main{display:block;padding:10px;margin:0}article,section{position:static;border-radius:16px;padding:14px}section{margin-top:10px}canvas{max-height:41vh}header{font-size:14px;gap:7px;padding:13px}strong{letter-spacing:1px}.row{gap:6px}button,.btn{padding:9px}#strip img{width:55px;height:66px}}
 </style>
-<header><a href="./" style="display:inline;background:none;color:white;min-height:0;line-height:1.3">‹ 拾光首頁</a> ／ 時光影片 <small>V0.1</small></header>
-<main><article hidden><canvas id=c></canvas><div class=row><button id=play class=dark>▶ 預覽</button><input type=range id=seek min=0 step=.01 value=0 class=grow aria-label=進度><span id=clock></span></div><small id=spec></small></article>
+<header><a href="./" style="display:inline;background:none;color:white;min-height:0;line-height:1.3">‹ 拾光首頁</a> ／ 時光影片 <small>V0.2</small></header>
+<main><article hidden><canvas id=c></canvas><div class=row><button id=play class=dark>▶ 預覽</button><input type=range id=seek min=0 step=.01 value=0 class=grow aria-label=進度><span id=clock></span></div><button id=restart>從頭播放</button> <small id=spec></small></article>
 <section style="border-radius:20px"><fieldset id=edit disabled>
-<h2>01　挑選照片</h2><div class=row><label class="btn dark grow">＋ 匯入照片<input hidden type=file id=files multiple accept="image/*"></label><label class=btn>換這張<input hidden id=replace type=file accept="image/*"></label></div>
-<small id=hint>一次匯入 3–10 張，每張 3 秒</small>
-<div id=strip></div><div class=row><button id=prev>← 前移</button><button id=next>後移 →</button><button id=del>移除</button><small id=idx></small></div>
-<hr><h2>02　構圖與字幕</h2>
+<h2>01　挑選照片</h2><div class=row><label class="btn dark grow"><span id=pickText>＋ 匯入照片</span><input hidden type=file id=files multiple accept="image/*"></label><label class=btn>換這張<input hidden id=replace type=file accept="image/*"></label></div>
+<small id=remain role=status></small><small id=hint>一次匯入 3–10 張，每張 3 秒</small>
+<label id=newLabel hidden style="margin:8px 0;text-decoration:underline;cursor:pointer">重新選取整批照片<input hidden type=file multiple accept="image/*" id=fresh></label><div id=strip></div><div class=row><button id=prev>← 前移</button><button id=next>後移 →</button><button id=del>移除</button><small id=idx></small></div>
+<div><button id=undo hidden>復原移除</button></div><hr><h2>02　構圖與字幕</h2>
 <div class=row><select id=ratio aria-label=影片比例><option value=a>自動比例</option><option value=p selected>直式 9:16</option><option value=l>橫式 16:9</option><option value=s>方形 1:1</option></select><select id=theme aria-label=主題><option>美食聚餐</option><option>旅遊風景</option><option>家庭回憶</option></select></div>
 <label><input type=checkbox checked id=zoom> 直照輕推 4%</label>　<label><input type=checkbox checked id=pair> 自動雙圖</label>
 <div class=row><select id=mode aria-label=字幕><option>主題文案</option><option>自訂字幕</option><option>無文字</option></select><input class=grow style="width:50%" id=caption maxlength=16 placeholder="輸入這張的字幕" aria-label=每張字幕></div>
 <hr><h2>03　背景音樂</h2>
 <div class=row><select id=song aria-label=配樂><option>依主題推薦</option><option>一桌好時光</option><option>向風出發</option><option>客廳的晚燈</option><option>無配樂</option><option>自選音檔</option></select><input type=range id=vol value=70 aria-label=音量></div><input type=file id=own hidden accept="audio/*" style="width:100%"><small id=track></small><hr>
-<button class=dark id=save>製作影片</button></fieldset><p role=status id=msg>載入示範中…</p><div id=result></div><small>照片與音樂僅在本機處理。離開前請先儲存影片。</small></section></main>
+<button class=dark id=save>製作影片</button></fieldset><div id=progressBox hidden><progress id=meter max=100 style="width:100%"></progress><button id=cancelExport>取消製作</button></div><p role=status id=msg>載入示範中…</p><div id=result></div><small>照片與音樂僅在本機處理。離開前請先儲存影片。</small></section></main>
 <script>
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),sel=id=>$(id).selectedIndex,tracks=['Table.mp3','Journey.mp3','Home.mp3'],examples=[]
 let photos=[],k=0,t=0,W,H,D,playing=false,busy=false,ac,source,gain,rec,raf,link,custom,cache={},demo=true
 const words=['一桌好時光 一口鮮脆 雙份滿足 魚香上桌 再添一碗 那道拿手菜 一起分享 留點甜 暖胃也暖心 下次再聚','向風出發 沿途的光 路過小鎮 遠方的山 風景在路上 拐個彎 走走停停 聽風 向晚 帶回一段晴天','回家的路 廚房的香氣 熟悉的笑聲 坐在一起 小小的幸福 飯後散步 慢慢長大 燈亮了 靠近一點 家的溫度'].map(x=>x.split(' '))
-function title(i){return sel('mode')===2?'':sel('mode')===1?photos[i].text:words[sel('theme')][i]}
+function title(i){return sel('mode')===2?'':sel('mode')===1?(photos[i].text??''):words[sel('theme')][i]}
 function music(){return sel('song')===0?sel('theme'):sel('song')-1}
-function img(src){let im=new Image;im.src=src;return im.decode().then(()=>({im,text:''}))}
+function img(src){let im=new Image;im.src=src;return im.decode().then(()=>({im,text:null}))}
 function frame(i){
  let p=photos[i],im=p.im,r=im.naturalWidth/im.naturalHeight
  let b=document.createElement('canvas');b.width=W;b.height=H;let x=b.getContext('2d'),s=Math.max(W/im.naturalWidth,H/im.naturalHeight)*1.2
@@ -42,27 +42,58 @@ function scene(i,u){
  g.textAlign='center';g.textBaseline='middle';if(sel('mode')!==2){g.fillStyle='#ffe3aa';g.font='22px Georgia';g.fillText('M O M E N T    /    '+String(i+1).padStart(2,'0'),W/2,pad/2)}
  g.fillStyle='#fffbf2';g.font=(wide?37:49)+'px "Songti TC",serif';g.fillText(label,W/2,H-bot/2,W-54)
 }
+function clearResult(){
+ if(link){URL.revokeObjectURL(link);link=null}
+ $('result').replaceChildren();$('msg').textContent=''
+}
+function syncSelection(i){
+ k=i
+ Array.from($('strip').children).forEach((el,j)=>el.classList.toggle('on',j===k))
+ $('strip').scrollLeft=Math.max(0,k*67-140);$('idx').textContent='第 '+(k+1)+' 張';$('prev').disabled=!k;$('next').disabled=k===photos.length-1;$('del').disabled=photos.length<=3
+ $('caption').value=title(k);$('caption').disabled=sel('mode')===2
+}
 function draw(v){
  t=Math.min(v,D);let i=Math.min(photos.length-1,Math.floor(t/3)),u=t-i*3
+ if(k!==i)syncSelection(i)
  scene(i,u/3);if(i+1<photos.length&&u>2.5){g.globalAlpha=(u-2.5)*2;scene(i+1,0);g.globalAlpha=1}
  $('seek').value=t;$('clock').textContent=Math.floor(t)+' / '+D+'s'
 }
+const removed=[]
+$('undo').onclick=()=>{
+ if(busy||!removed.length||photos.length>=10)return
+ stop();clearResult()
+ const item=removed.pop()
+ k=Math.min(item.index,photos.length);photos.splice(k,0,item.photo);refresh()
+}
+window.addEventListener('beforeunload',e=>{
+ if(photos.length){e.preventDefault();e.returnValue=true}
+})
+function capacity(){
+ $('undo').hidden=!removed.length
+ $('undo').disabled=photos.length>=10
+ const left=10-photos.length
+ $('pickText').textContent=left?'＋ 增加照片':'已滿 10 張'
+ $('files').disabled=!left
+ $('remain').textContent=left?'還可增加 '+left+' 張。':'已達上限，請先移除照片。'
+ $('newLabel').hidden=false
+}
 function refresh(){
+ capacity()
  let a=$('ratio').value;if(a==='a'){let v=photos.reduce((s,p)=>s+Math.sign(p.im.naturalHeight-p.im.naturalWidth),0);a=v>0?'p':v<0?'l':'s'}
  W=c.width=a==='l'?1280:720;H=c.height=a==='p'?1280:720;D=photos.length*3
  $('seek').max=D;$('spec').textContent=photos.length+' 張　·　'+W+' × '+H+'　·　'+D+' 秒'
  photos.forEach((p,i)=>{if(p.bg?.width!==W||p.bg.height!==H)p.bg=frame(i)})
  $('strip').replaceChildren(...photos.map((p,i)=>{let b=document.createElement('button');b.className=i===k?'on':'';b.append(p.im);b.insertAdjacentHTML('beforeend','<span>'+(i+1)+'</span>');b.onclick=()=>{stop();k=i;refresh()};return b}))
- $('strip').scrollLeft=Math.max(0,k*67-140);$('idx').textContent='第 '+(k+1)+' 張';$('prev').disabled=!k;$('next').disabled=k===photos.length-1;$('del').disabled=photos.length<=3
- $('caption').value=title(k);$('caption').disabled=sel('mode')===2
+ syncSelection(k)
  let m=music();$('own').hidden=m!==4;$('track').textContent=(m<3?$('song').options[m+1].text:m===3?'靜音':'請使用有權使用的音樂')+(D>15&&m<3?' · 15 秒試聽曲會循環播放':'')
  draw(k*3)
 }
 function stop(){cancelAnimationFrame(raf);playing=false;if(source){source.stop();source=null}if(rec?.state==='recording')rec.stop();$('play').textContent='▶ 預覽';$('seek').disabled=false}
-function lock(b){busy=b;$('edit').disabled=b;$('play').disabled=b;$('seek').disabled=b}
+function lock(b){if(!b)$('progressBox').hidden=true;busy=b;$('restart').disabled=b;$('edit').disabled=b;$('play').disabled=b;$('seek').disabled=b}
 async function run(exporting){
  if(busy)return;if(playing){stop();return}
- lock(true);$('msg').textContent='';let start=exporting||t>=D?0:t
+ let cancelled=false,origin=t
+ lock(true);$('msg').textContent=exporting?'正在準備影片…':'';let start=exporting||t>=D?0:t
  try{
  ac??=new AudioContext();await ac.resume()
  let m=music(),dest=ac.createMediaStreamDestination()
@@ -78,33 +109,51 @@ async function run(exporting){
  let stream=c.captureStream(24);if(source)stream.addTrack(dest.stream.getAudioTracks()[0])
  let chunks=[],failed=false;rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:4600000})
  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)}
- rec.onerror=()=>{failed=true;stop();lock(false);$('msg').textContent='編碼失敗，請換瀏覽器'}
- rec.onstop=()=>{stream.getTracks().forEach(x=>x.stop());lock(false);if(failed||!chunks.length||t<D){$('msg').textContent='匯出中斷，請保持畫面開啟';return}
+ rec.onerror=()=>{failed=true;stop();$('msg').textContent='編碼失敗，請換瀏覽器'}
+ rec.onstop=()=>{stream.getTracks().forEach(x=>x.stop());lock(false);if(failed)return
+ if(cancelled){draw(origin);$('msg').textContent='已取消製作，照片與字幕已保留。';return}
+ if(!chunks.length||t<D){$('msg').textContent='匯出中斷，請保持畫面開啟';return}
  let ext=type.includes('mp4')?'mp4':'webm',file=new File(chunks,['Moment.'+ext].join(''),{type:'video/'+ext})
  if(link)URL.revokeObjectURL(link);link=URL.createObjectURL(file)
  $('result').innerHTML='<video controls playsinline src="'+link+'"></video><p><a download="'+file.name+'" href="'+link+'">下載 '+ext.toUpperCase()+'</a></p>'
  if(navigator.canShare?.({files:[file]})){let b=document.createElement('button');b.textContent='分享影片';b.onclick=()=>navigator.share({files:[file]}).catch(()=>{});$('result').append(b)}
  $('msg').textContent='已完成，請儲存下方影片。'}
- rec.start();$('msg').textContent='製作中，請保持此頁在前景。'}
+ rec.start()
+ $('progressBox').hidden=false;$('cancelExport').disabled=false
+ $('cancelExport').onclick=()=>{
+  if(rec.state!=='recording')return
+  cancelled=true;$('cancelExport').disabled=true;stop();$('seek').disabled=true
+ }}
  else{lock(false);$('play').textContent='暫停'}
  let base=ac.currentTime;playing=true
  if(source){gain.gain.value=$('vol').value/100;gain.gain.setValueAtTime(gain.gain.value,base+Math.max(0,D-start-1));gain.gain.linearRampToValueAtTime(0,base+D-start);source.start(0,start%source.buffer.duration)}
- function tick(){draw(start+ac.currentTime-base);if(t>=D)stop();else raf=requestAnimationFrame(tick)}tick()
+ function tick(){draw(start+ac.currentTime-base);if(exporting){
+  const pct=Math.floor(100*t/D)
+  $('meter').value=pct
+  const status=t>=D?'正在完成影片…':'製作中 '+pct+'% · 約剩 '+Math.ceil(D-t)+' 秒，請保持此頁在前景。'
+  if($('msg').textContent!==status)$('msg').textContent=status
+ }
+ if(t>=D){stop();if(exporting)$('seek').disabled=true}else raf=requestAnimationFrame(tick)}tick()
  }catch(e){stop();lock(false);$('msg').textContent=e.message}
 }
-$('play').onclick=()=>run(false);$('save').onclick=()=>{stop();run(true)}
+$('restart').onclick=()=>{stop();draw(0);run(false)}
+$('play').onclick=()=>run(false);$('save').onclick=()=>{stop();clearResult();run(true)}
 $('seek').oninput=e=>{stop();draw(+e.target.value)}
 document.onvisibilitychange=()=>{if(document.hidden&&playing)stop()}
-for(let id of ['theme','ratio','mode','song','zoom','pair','own'])$(id).onchange=()=>{stop();if(id==='own'){custom=$('own').files[0];delete cache[4]}if(id==='mode'&&sel(id)===1)photos.forEach((p,i)=>{if(!p.text)p.text=words[sel('theme')][i]});refresh()}
-$('caption').oninput=e=>{stop();if(sel('mode')===0)photos.forEach((p,i)=>p.text=title(i));$('mode').selectedIndex=1;photos[k].text=e.target.value;draw(k*3)}
-$('vol').oninput=e=>{if(playing&&source){gain.gain.cancelScheduledValues(ac.currentTime);gain.gain.value=e.target.value/100;gain.gain.setValueAtTime(gain.gain.value,ac.currentTime+Math.max(0,D-t-1));gain.gain.linearRampToValueAtTime(0,ac.currentTime+D-t)}}
-for(let id of ['prev','next','del'])$(id).onclick=()=>{stop();if(id==='del'){photos.splice(k,1);k=Math.min(k,photos.length-1)}else{let j=k+(id==='prev'?-1:1);[photos[j],photos[k]]=[photos[k],photos[j]];k=j}refresh()}
-for(let id of ['files','replace'])$(id).onchange=async e=>{
+for(let id of ['theme','ratio','mode','song','zoom','pair','own'])$(id).onchange=()=>{stop();clearResult();if(id==='own'){custom=$('own').files[0];delete cache[4]}if(id==='mode'&&sel(id)===1)photos.forEach((p,i)=>{if(p.text==null)p.text=words[sel('theme')][i]});refresh()}
+$('caption').oninput=e=>{stop();clearResult();if(sel('mode')===0)photos.forEach((p,i)=>p.text??=title(i));$('mode').selectedIndex=1;photos[k].text=e.target.value;draw(k*3)}
+$('vol').oninput=e=>{clearResult();if(playing&&source){gain.gain.cancelScheduledValues(ac.currentTime);gain.gain.value=e.target.value/100;gain.gain.setValueAtTime(gain.gain.value,ac.currentTime+Math.max(0,D-t-1));gain.gain.linearRampToValueAtTime(0,ac.currentTime+D-t)}}
+for(let id of ['prev','next','del'])$(id).onclick=()=>{stop();clearResult();if(id==='del'){removed.push({index:k,photo:photos.splice(k,1)[0]});if(removed.length>7)removed.shift();k=Math.min(k,photos.length-1)}else{let j=k+(id==='prev'?-1:1);[photos[j],photos[k]]=[photos[k],photos[j]];k=j}refresh()}
+for(let id of ['files','replace','fresh'])$(id).onchange=async e=>{
  let fs=[...e.target.files];e.target.value='';if(!fs.length)return
- if(id==='files'&&(fs.length<3||fs.length>10))return $('msg').textContent='每支影片請選 3–10 張，超過可另做第二支。'
+ const append=id==='files'&&photos.length>0
+ if(append&&fs.length>10-photos.length)return $('remain').textContent='還可加 '+(10-photos.length)+' 張，本次未加入，請重新選擇。'
+ if(!append&&id!=='replace'&&(fs.length<3||fs.length>10))return $('remain').textContent='請一次選 3–10 張。'
+ if(id==='fresh'&&!confirm('要取代目前全部照片與字幕嗎？'))return
  stop();lock(true);try{let list=[];for(let file of fs){let url=URL.createObjectURL(file);try{let {im}=await img(url),s=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),b=document.createElement('canvas');b.width=Math.max(1,Math.round(im.naturalWidth*s));b.height=Math.max(1,Math.round(im.naturalHeight*s));b.getContext('2d').drawImage(im,0,0,b.width,b.height);list.push(await img(b.toDataURL('image/jpeg',.93)))}finally{URL.revokeObjectURL(url)}}
- if(id==='files'){photos=list;k=0;$('ratio').value='a';$('mode').selectedIndex=0;$('hint').textContent='點選照片即可修改順序及字幕。'}else{list[0].text=photos[k].text;photos[k]=list[0]}
- $('result').replaceChildren();$('msg').textContent='';refresh()}catch{$('msg').textContent='讀取失敗，請使用 JPG 或 PNG。'}finally{lock(false);showReady()}}
+ if(append){photos.push(...list);k=0}
+ else if(id!=='replace'){removed.length=0;photos=list;k=0;$('ratio').value='a';$('mode').selectedIndex=0;$('hint').textContent='點選照片即可修改順序及字幕。'}else{list[0].text=photos[k].text;photos[k]=list[0]}
+ clearResult();refresh()}catch{$('msg').textContent='讀取失敗，請使用 JPG 或 PNG。'}finally{lock(false);showReady()}}
 
 function showReady(){
  let ok=photos.length>0
@@ -112,7 +161,7 @@ function showReady(){
  document.querySelector('main').style.display=ok?'':'block'
  document.querySelector('section').style.maxWidth=ok?'':'540px'
  document.querySelector('section').style.margin=ok?'':'auto'
- for(let el of document.querySelectorAll('fieldset > *'))if(el.id!=='own'&&!el.querySelector('#files')&&el.id!=='hint'&&el!==document.querySelector('h2'))el.style.display=ok?'':'none'
+ for(let el of document.querySelectorAll('fieldset > *'))if(el.id!=='remain'&&el.id!=='newLabel'&&el.id!=='own'&&!el.querySelector('#files')&&el.id!=='hint'&&el!==document.querySelector('h2'))el.style.display=ok?'':'none'
  $('replace').parentElement.style.display=ok?'':'none'
 }
 lock(false);showReady();$('msg').textContent='選好照片後，就能預覽、調整字幕和配樂。'
