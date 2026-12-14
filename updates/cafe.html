@@ -1,0 +1,405 @@
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>拾光 MOMENT R11.4 · 咖啡與甜點</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f1e8;color:#254237;margin:0;font:16px system-ui}main{max-width:1060px;margin:auto;padding:14px}header,nav{display:flex;gap:7px;align-items:center;margin:9px 0 14px}header{justify-content:space-between;font:bold 19px Georgia;letter-spacing:2px}small,p{font:14px/1.55 system-ui;color:#745c46}section{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}aside{padding:16px;background:#fffcf6;border-radius:14px;align-self:start}input,button,select,.pick{font:inherit;padding:10px 7px;min-height:44px;border:1px solid #d8d5c9;border-radius:9px;background:white;color:inherit;width:100%;margin:4px 0;min-width:0}button,.pick,summary{cursor:pointer}.pick,button{text-align:center;font-size:15px}button:disabled{opacity:.42}.pick,#save,#ok{background:#234738;color:white}input[type=range]{padding:0;accent-color:#335948}summary{font-weight:bold;padding:10px 0}canvas,img{width:100%;display:block;border-radius:8px}#art{touch-action:none}#strip{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}section>*{min-width:0}#strip button{padding:2px}#strip img{aspect-ratio:1;object-fit:cover}#strip .active{outline:3px solid #427356}dialog{border:0;border-radius:12px;color:inherit;max-width:min(94%,520px)}dialog::backdrop{background:#122820b0}#pad,#result{width:auto;height:auto;max-width:100%;max-height:60vh;margin:auto;touch-action:none}#result{touch-action:auto}a{color:#285749}fieldset{min-inline-size:0}#art{touch-action:pan-y}#art.move{touch-action:none}
+@media(max-width:720px){section{display:block}main{padding:10px}header{font-size:16px}aside{padding:12px}nav{margin:6px 0}header small{font-size:12px}}
+[aria-pressed=true]{background:#234738;color:white}select[hidden],input[hidden],button[hidden]{display:none}</style>
+<style>.top17{position:sticky;top:0;z-index:55;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 3px;background:#123c34;font:700 16px system-ui;box-shadow:0 2px 8px #18251b24}.top17 b{font:900 20px system-ui;color:#133b32;padding:4px 9px;border-radius:7px;background:#ffdb82;margin-right:5px}.top17 a{color:white;text-decoration:none;padding:11px 8px;border-radius:8px}.top17 a[aria-current]{background:#ffffff27;color:#ffedba}@media(max-width:365px){.top17{gap:2px;font-size:14px}.top17 a{padding:11px 5px}}</style><div class="top17" role="navigation" aria-label="拾光版本與分類"><b>R11.4</b><a href="./?v=r114">首頁</a><a aria-current="page" href="cafe.html?v=r114">咖啡甜點</a><a href="banquet.html?v=r114">圍桌料理</a></div><script src="save18.js?v=r114"></script><main><header>拾光 MOMENT <small><span id=label>咖啡小聚</span></small></header><section><div>
+<nav><button id=meet disabled>咖啡小聚</button><button id=sweets disabled>甜點與飲品</button></nav>
+<select id=cups aria-label="小聚範例"><option value="">試看 1～5 人（替換目前照片）</option><option value="1">1 人 · 獨享時光</option><option value="2">2 人 · 兩人世界</option><option value="3">3 人 · 三五好友</option><option value="4">4 人 · 午後相聚</option><option value="5">5 人 · 難得相聚</option></select>
+<select id=theme aria-label="款式"><option>午後拾光　／　鼠尾草綠</option><option>法式甜心　／　玫瑰粉</option><option>咖啡日誌　／　胡桃木</option><option>甜蜜時刻　／　香檳金</option></select>
+<select id=preview aria-label="甜點範例"><option value="">試看不同品數（取代目前照片）</option><option value="5">5 品 · 下午茶範例</option><option value="6">6 品 · 下午茶範例</option><option value="7">7 品 · 下午茶範例</option><option value="8">8 品 · 下午茶範例</option><option value="9">9 品 · 下午茶範例</option><option value="10">10 品 · 下午茶範例</option><option value="11">11 品 · 下午茶範例</option><option value="12">12 品 · 下午茶範例</option></select><select aria-label="海報方向" id=orientation><option value=wide>橫式 · 3:2</option><option value=tall>直式 · 4:5</option></select><select id=teaLayout><option value=auto>三件組自動茶席</option><option value=on>和風茶席（限三件）</option><option value=off>原模板</option></select><button id=matcha23>套用抹茶好時光（直式三件組）</button><canvas id=art width=960 height=1200></canvas>
+<nav><label class=pick>匯入整組<input hidden type=file accept="image/*" multiple id=files></label><button id=move>移動照片</button><button id=save>儲存照片</button></nav><small id=msg>正在準備照片…</small></div>
+<aside><b id=count></b><nav id=strip></nav>
+<nav><label class=pick>換這張<input hidden type=file accept="image/*" id=one></label><label class=pick>加照片<input hidden type=file accept="image/*" multiple id=more></label><button id=remove>移除</button></nav>
+<input id=name placeholder="品名（選填）" maxlength=14>
+<button id=ai20>整組 AI 去背 · 首次約 176 MB</button><small>建議使用 Wi-Fi。模型由 Hugging Face 下載，在本機運算。</small><select id=role22><option value=0>茶席比例依寬高比推估</option><option value=4>主餐</option><option value=1.25>甜點</option><option value=0.1>茶杯</option></select><select id=shape aria-label="相片呈現"><option>完整照片 · 保留杯耳與蛋糕裝飾</option><option>橢圓取景</option><option>去背輪廓</option><option disabled>AI 去背</option></select>
+<nav><button id=outline>手繪輪廓</button><button id=swap>往前換位</button><button id=reset>還原位置</button></nav>
+<label>大小<input type=range min=55 max=145 id=size></label>
+<details open><summary>海報文字</summary><input id=center maxlength=14 placeholder="中央紀念文字（選填）"><input id=title maxlength=14 placeholder="標題"><input id=words maxlength=27 placeholder="心情短句"><input id=storeName maxlength=18 placeholder="店名（選填）"><input id=where maxlength=14 placeholder="地點（選填）"><input id=date maxlength=14 placeholder="日期（選填）"></details>
+<fieldset id=lighting></fieldset>
+<button id=demo>載入三杯飲品範例</button><p>照片在本機處理，重新整理會重設。匯入整組會替換現有照片，小聚最多 5 張，甜點最多 12 張。匯入後先做快速去背。點「整組 AI 去背」處理全部照片，可用手繪輪廓去背。</p></aside></section>
+<dialog id=mask>沿著杯盤或蛋糕的外緣畫一圈，放開後自動閉合。<canvas id=pad></canvas><nav><button id=cancel>取消</button><button id=again>重畫</button><button id=ok>套用</button></nav></dialog>
+<dialog id=out><img id=result><p id=saveHint role=status></p><nav><a id=download>下載圖片檔</a><button id=close style="flex:1">完成</button></nav></dialog></main>
+<script>window.MomentLight=(()=>{
+ const panel=document.getElementById('lighting'),$=id=>panel.querySelector('#'+id)
+ panel.innerHTML='<legend>智慧光影</legend><select aria-label="光影模式" id="lm"><option>智慧校正</option><option>保留原光</option><option>暖色美食</option><option>手動微調</option></select><div id="tune" hidden></div><small id="report" aria-live="polite"></small>'
+ panel.style.cssText='min-width:0;padding:10px;border:1px solid #c8ad86;border-radius:12px;margin:10px 0;font-size:14px'
+ for(let [i,name] of ['亮度','對比','色溫','飽和度'].entries())$('tune').insertAdjacentHTML('beforeend','<label>'+name+' <output>0</output><input id="lt'+i+'" type="range" min="-50" max="50" value="0" style="width:100%;accent-color:#963a21"></label>')
+ let current={mode:0,t:[0,0,0,0]},notify=()=>{},memo=new WeakMap()
+ function select(v){current=v;$('lm').selectedIndex=v.mode;$('tune').hidden=v.mode!==3;v.t.forEach((x,i)=>{let e=$('lt'+i);e.value=x;e.previousElementSibling.value=x})}
+ let frame=0
+ function change(){current.mode=$('lm').selectedIndex;current.t=current.t.map((_,i)=>+$('lt'+i).value);select(current);cancelAnimationFrame(frame);frame=requestAnimationFrame(notify)}
+ panel.oninput=panel.onchange=change
+ const clamp=(x,m)=>Math.max(-m,Math.min(m,x))
+ function adjust(src,opt=current){
+ if(!src||opt.mode===1)return src
+ let key=JSON.stringify(opt),old=memo.get(src);if(old?.key===key)return old.image
+ try{
+ let c=document.createElement('canvas'),s=Math.min(1,3200/Math.max(src.width,src.height));c.width=Math.max(1,Math.round(src.width*s));c.height=Math.max(1,Math.round(src.height*s))
+ let ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(src,0,0,c.width,c.height)
+ let b=ctx.getImageData(0,0,c.width,c.height),d=b.data,hist=new Uint32Array(256),count=0,neutral=0,red=0,blue=0
+ let step=Math.max(1,Math.floor(d.length/110000))
+ for(let i=0;i<d.length;i+=4*step){if(d[i+3]<128)continue
+ let r=d[i],g=d[i+1],b=d[i+2],y=(54*r+183*g+19*b)>>8
+ hist[y]++;count++
+ if(y>95&&y<248&&Math.max(r,g,b)-Math.min(r,g,b)<34){neutral++;red+=g-r;blue+=g-b}}
+ if(!count)return src
+ function pct(p){let k=0;for(let i=0;i<256;i++){k+=hist[i];if(k>=count*p)return i}}
+ let [ev,contrast,temp,sat]=opt.t,manual=opt.mode===3,warm=opt.mode===2
+ let gain=manual?ev:clamp((150-pct(.5))*.58,40),low=manual?0:Math.max(0,65-pct(.12))*.21,high=manual?0:Math.max(0,pct(.94)-210)*.39
+ let wb=!manual&&neutral>count*.025?.62/neutral:0,dr=red*wb+(manual?temp*.48:warm?9:0),db=blue*wb-(manual?temp*.48:warm?10:0)
+ let chroma=manual?1+sat/70:warm?1.12:1.035,curve=new Float32Array(256)
+ for(let y=0;y<256;y++){let f=y/255;curve[y]=manual?y+ev+(y-128)*contrast/80:y+gain*4*f*(1-f)+low*(1-f)**3-high*f**5+5*Math.sin((y-120)/48)*4*f*(1-f)}
+ for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;let y=(54*d[i]+183*d[i+1]+19*d[i+2])>>8,v=curve[y],w=Math.min(1,y/80,(255-y)/38)
+ d[i]=v+(d[i]-y)*chroma+dr*w;d[i+1]=v+(d[i+1]-y)*chroma;d[i+2]=v+(d[i+2]-y)*chroma+db*w}
+ ctx.putImageData(b,0,0);memo.set(src,{key,image:c});$('report').textContent='';return c
+ }catch(err){$('report').textContent='照片校正失敗，已保留原光。';return src}
+ }
+ return {adjust,select,bind:f=>notify=f}
+})()
+
+</script><script>
+const $=id=>document.getElementById(id),C=$('art'),assets=['cafe17/table.png','cafe17/0.webp','cafe17/1.webp','cafe17/2.webp']
+const palettes=[['午後拾光','一杯咖啡，慢慢聊。','M O M E N T    /    C A F É','#233b22'],['法式甜心','把今天的甜，留一點給明天。','P Â T I S S E R I E','#722f3d'],['咖啡日誌','杯底留香，午後留白。','C O F F E E   J O U R N A L','#fff1cc'],['甜蜜時刻','把這一刻，留給我們。','A   S W E E T   M O M E N T','#693e1c']]
+const layout=[[],[[500,610,840]],[[315,464,589],[673,777,572]],[[275,435,522],[750,458,431],[495,855,548]],[[261,412,443],[737,431,438],[266,859,440],[743,870,442]],[[247,367,381],[737,359,365],[488,637,363],[241,904,365],[763,895,354]],[[302,334,309],[687,336,318],[253,630,300],[741,634,314],[306,917,310],[676,930,304]]]
+let bg,samples,list=[],k=0,spots=[],url,drag,points=[]
+function image(src){let im=new Image;im.src=src;return im.decode().then(()=>im)}
+function item(im,path=null){return {im,path,mode:path?2:0,x:0,y:0,z:1,name:'',light:{mode:0,t:[0,0,0,0]}}}
+function defaults(){let t=palettes[$('theme').selectedIndex];$('title').value=t[0];$('words').value=t[1]}
+function drinks(){return samples.map(im=>item(im,'M0 0 H'+im.width+' V'+im.height+' H0 Z'))}
+let setups=[
+ [2,'獨享時光','留一杯咖啡的時間給自己。',[2],[[500,642,808]]],
+ [1,'兩人世界','今天不趕時間，慢慢聊。',[0,2],[[308,452,525],[688,852,518]]],
+ [0,'三五好友','咖啡喝完了，話還沒聊完。',[0,1,2],[[273,434,480],[750,440,433],[516,862,520]]],
+ [3,'午後相聚','好久不見，還是一見面就笑。',[0,2,1,2],[[260,417,444],[733,422,458],[247,880,414],[727,887,466]]],
+ [2,'難得相聚','歲月有痕，友情依舊。',[1,0,2,2,0],[[500,361,328],[196,575,365],[803,572,371],[692,941,365],[295,932,358]]]
+ ]
+let meet=true,lastN=0,other=null
+const fields17=['title','words','center','storeName','where','date']
+function config(n,reset=false){
+ let [i,title,words]=setups[n-1],prev=setups[lastN-1]
+ if(reset||!prev||$('theme').selectedIndex===prev[0])$('theme').selectedIndex=i
+ for(let [id,value,old] of [['title',title,prev?.[1]],['words',words,prev?.[2]],['center',n===4?'老同學，好久不見':'有空，多聚聚',lastN===4?'老同學，好久不見':'有空，多聚聚']]){
+ if(reset||!prev||$(id).value===old)$(id).value=value
+ }
+ lastN=n
+}
+function showCups(n){
+ let pool=drinks();
+ list=setups[n-1][3].map(j=>item(pool[j].im,pool[j].path));k=0;config(n,true);sync()
+}
+$('cups').onchange=e=>{let n=+e.target.value;e.target.selectedIndex=0;if(n)showCups(n)}
+function switchMode(next){
+ if(next===meet)return
+ let saved={list,k,t:$('theme').selectedIndex,values:fields17.map(id=>$(id).value)}
+ meet=next
+ if(other){list=other.list;k=other.k;$('theme').selectedIndex=other.t;fields17.forEach((id,i)=>$(id).value=other.values[i]);sync()}
+ else{$('theme').selectedIndex=0;defaults();demo()}
+ other=saved
+}
+$('meet').onclick=()=>switchMode(true);$('sweets').onclick=()=>switchMode(false)
+$('center').oninput=()=>draw()
+function demo(){list=drinks();k=0;sync()}
+function crop(a){
+ if(a.tile)return a.tile
+ let im=a.mode===3?a.ai:a.im,w=im.width,h=im.height,f=document.createElement('canvas');f.width=w;f.height=h
+ let g=f.getContext('2d'),p=new Path2D()
+ if(a.mode===3)p.rect(0,0,w,h);else if(a.mode===2&&a.path)p=new Path2D(a.path)
+ else if(a.mode===1)p.ellipse(w/2,h/2,.494*w,.494*h,0,0,7)
+ else p.roundRect(0,0,w,h,.034*w)
+ g.clip(p);g.drawImage(im,0,0)
+ let d=g.getImageData(0,0,w,h).data,l=w,r=0,t=h,b=0
+ for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2)if(d[(y*w+x)*4+3]>90){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}
+ let v=document.createElement('canvas');v.width=Math.max(1,r-l+2);v.height=Math.max(1,b-t+2);v.getContext('2d').drawImage(f,-l,-t)
+ return a.tile=v
+}
+let treats
+$('preview').onchange=async e=>{
+ let n=+e.target.value;if(!n)return
+ e.target.selectedIndex=0
+ if(!treats){
+ let im=await image('cafe17/treats.png')
+ treats=await Promise.all(Array.from({length:9},(_,j)=>{
+ let c=document.createElement('canvas'),x=[0,417,831,1254],y=[0,430,827,1254],i=j%3,r=Math.floor(j/3)
+ c.width=x[i+1]-x[i];c.height=y[r+1]-y[r];c.getContext('2d').drawImage(im,-x[i],-y[r])
+ return image(c.toDataURL())
+ }))
+ }
+ let order=[[0,7,3,8,1],[7,0,3,4,8,2],[0,7,3,4,8,1,2],[6,0,2,1,7,5,8,3],[0,7,3,6,1,2,5,4,8],[0,7,3,5,6,1,2,9,4,8],[6,0,2,7,3,8,1,9,5,4,10],[0,7,3,6,1,2,5,10,4,9,8,11]][n-5]
+ if(meet)return;let pool=treats.map(im=>item(im,'M0 0 H'+im.width+' V'+im.height+' H0 Z')).concat(drinks())
+ list=order.map(i=>pool[i]);k=0;sync()
+}
+function positions(){
+ if(meet){
+ let n=list.length
+ if(list.some(a=>a.mode===0))return [null,[[500,643,810]],[[302,417,430],[698,883,430]],[[259,415,440],[741,415,440],[500,882,438]],[[259,407,415],[741,407,415],[259,900,415],[741,900,415]],[[500,350,293],[182,612,280],[818,612,280],[675,944,307],[325,944,307]]][n]
+ return setups[n-1][4]
+ }
+ if(list.length<5)return layout[list.length]
+ let rows=[[2,3],[2,2,2],[2,3,2],[3,2,3],[3,3,3],[3,4,3],[4,3,4],[3,3,3,3]][list.length-5]
+ let slots=[],top=199,space=910,gap=17,at=0
+ let shape=list.map(a=>{let v=crop(a);return v.width/v.height})
+ let heights=rows.map(n=>{
+ let ratios=shape.slice(at,at+n);at+=n
+ return Math.min((936-gap*(n-1))/ratios.reduce((a,b)=>a+b),space/rows.length*1.19)
+ })
+ let room=space-gap*(rows.length-1),scale=Math.min(1,room/heights.reduce((a,b)=>a+b))
+ let slack=room-heights.reduce((a,b)=>a+b)*scale
+ top+=slack/(rows.length+1)
+ rows.forEach((n,r)=>{
+ let h=heights[r]*scale,ratios=shape.slice(slots.length,slots.length+n)
+ let widths=ratios.map(q=>Math.min(h*q,936/n*1.18)),rest=936-widths.reduce((a,b)=>a+b),x=32+rest/(2*n)
+ widths.forEach((w,j)=>{slots.push([x+w/2,top+h/2,Math.max(w,w/ratios[j])]);x+=w+rest/n})
+ top+=h+gap+slack/(rows.length+1)
+ })
+ return slots
+}
+function isolate(im){
+ const f=document.createElement('canvas'),s=Math.min(1,440/Math.max(im.width,im.height)),w=f.width=Math.round(im.width*s),h=f.height=Math.round(im.height*s),g=f.getContext('2d')
+ g.drawImage(im,0,0,w,h)
+ let d=g.getImageData(0,0,w,h).data,N=w*h,bg=[],features=[],mask=new Uint8Array(N)
+ for(let i=0;i<N;i++){
+ let x=i%w,y=i/w|0,r=d[4*i],v=d[4*i+1],b=d[4*i+2]
+ let p=[r-v,v-b,(r+v+b)/6];features.push(p)
+ if((x<4||x>=w-4||y<4||y>=h-4)&&d[4*i+3]>180)bg.push(p)
+ }
+ if(bg.length<(w+h)/2)return item(im,'M0 0H'+im.width+'V'+im.height+'H0Z')
+ const dist=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2
+ let centers=[bg[0]]
+ for(let k=1;k<15;k++){let m=-1,best
+ for(let p of bg){let v=Math.min(...centers.map(c=>dist(p,c)));if(v>m){best=p;m=v}}
+ centers.push(best)}
+ function near(p){let v=Infinity,n=0;for(let i=0;i<centers.length;i++){let q=dist(centers[i],p);if(q<v){v=q;n=i}}return [n,v]}
+ for(let j=0;j<6;j++){
+ let sums=centers.map(()=>[0,0,0,0]);for(let p of bg){let a=sums[near(p)[0]];a[3]++;for(let i=0;i<3;i++)a[i]+=p[i]}
+ centers=centers.map((c,i)=>sums[i][3]?sums[i].slice(0,3).map(v=>v/sums[i][3]):c)
+ }
+ for(let i=0;i<N;i++)mask[i]=near(features[i])[1]>255?1:0
+ // Nearby edge samples may belong to a foreground object. Model the dominant light tabletop separately.
+ const wood=bg.filter(([a,b,y])=>y>65&&a>5&&b>9)
+ if(wood.length>bg.length*.24){
+ let avg=wood.reduce((t,a)=>t+a[2],0)/wood.length
+ for(let i=0;i<N;i++){
+ let [a,b,y]=features[i]
+ let desk=a>4&&b>7&&y>avg*.78
+ let distant=i<N*.45&&Math.abs(a)<10&&Math.abs(b)<12&&y>35
+ mask[i]=desk||distant?0:1
+ }
+ }
+ let best=[],score=0
+ for(let i=0;i<N;i++)if(mask[i]){
+ let Q=[i],v=0;mask[i]=0
+ for(let j=0;j<Q.length;j++){let k=Q[j],x=k%w,y=k/w|0
+ v+=Math.exp(-7*((x/w-.5)**2+(y/h-.5)**2))
+ for(let t of [k-1,k+1,k-w,k+w])if(mask[t]&&Math.abs(t%w-x)<2){mask[t]=0;Q.push(t)}}
+ if(v>score){score=v;best=Q}}
+ if(best.length<N*.045)return item(im)
+ const pts=best.map(i=>[i%w,i/w|0]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])
+ function chain(ps){let q=[];for(let p of ps){while(q.length>1){let a=q.at(-2),b=q.at(-1);if((b[0]-a[0])*(p[1]-a[1])>(b[1]-a[1])*(p[0]-a[0]))break;q.pop()}q.push(p)}q.pop();return q}
+ let hull=chain(pts).concat(chain(pts.reverse()))
+ return item(im,'M'+hull.map(([x,y])=>[(x+.5)/s,(y+.5)/s]).join('L')+'Z')
+}
+function applyMask20(im,data){
+ let m=document.createElement('canvas');m.width=m.height=1024
+ let g=m.getContext('2d'),p=g.createImageData(1024,1024)
+ // Preserve enclosed foreground while retaining soft outer edges.
+ let seen=new Uint8Array(data.length),q=new Int32Array(data.length),end=0
+ function visit(i){if(!seen[i]&&data[i]<.12){seen[i]=1;q[end++]=i}}
+ for(let i=0;i<1024;i++){visit(i);visit(1047552+i);visit(i*1024);visit(i*1024+1023)}
+ for(let j=0;j<end;j++){let i=q[j];if(i>=1024)visit(i-1024);if(i<1047552)visit(i+1024);if(i%1024)visit(i-1);if(i%1024<1023)visit(i+1)}
+ for(let i=0;i<data.length;i++)p.data[i*4+3]=seen[i]?(data[i]-.025)*2684:255
+
+ g.putImageData(p,0,0)
+ let v=document.createElement('canvas');v.width=im.width;v.height=im.height
+ let c=v.getContext('2d');c.drawImage(im,0,0);c.globalCompositeOperation='destination-in';c.drawImage(m,0,0,v.width,v.height)
+ return v
+}
+let net20
+async function infer21(im){
+ if(!window.ort)await new Promise((resolve,reject)=>{
+ let script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.min.js'
+ script.onload=resolve;script.onerror=reject;document.head.append(script)
+ })
+ ort.env.wasm.numThreads=1
+ ort.env.wasm.wasmPaths='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/'
+ net20??=await ort.InferenceSession.create('https://huggingface.co/onnx-community/ISNet-ONNX/resolve/main/onnx/model.onnx',{executionProviders:['wasm']})
+ let f=document.createElement('canvas');f.width=f.height=1024
+ let g=f.getContext('2d');g.imageSmoothingQuality='low';g.drawImage(im,0,0,1024,1024)
+ let d=g.getImageData(0,0,1024,1024).data,L=1024*1024,v=new Float32Array(L*3)
+ for(let i=0;i<L;i++)for(let k=0;k<3;k++)v[i+L*k]=(d[i*4+k]-128)/256
+ let r=await net20.run({input:new ort.Tensor('float32',v,[1,3,1024,1024])})
+ return applyMask20(im,r.output.data)
+}
+$('ai20').onclick=async()=>{
+ const btn=$('ai20'),group=list.slice();btn.disabled=true
+ let done=0
+ try{
+ for(let a of group){
+ if(!list.includes(a))break
+ $('msg').textContent='AI 去背中 '+(done+1)+' / '+group.length
+ let cut=await infer21(a.im)
+ if(!list.includes(a))break
+ a.ai=cut;a.mode=3;a.tile=null;done++;sync()
+ }
+ $('msg').textContent='已完成 '+done+' 張 AI 去背，請確認輪廓。'
+ }catch(e){$('msg').textContent='已完成 '+done+' 張。AI 載入或運算失敗，其他照片保留原處理結果。'}
+ finally{btn.disabled=false}
+}
+const wide=()=>$('orientation').value==='wide'
+$('matcha23').onclick=()=>{if(list.length!==3)return alert('請先放入三張照片');$('orientation').value='tall';$('teaLayout').value='on';$('title').value='抹茶好時光';$('words').value='一碗茶麵，一杯清茶，一口沁涼。';for(let a of list){a.x=a.y=0}draw()}
+$('role22').onchange=e=>{list[k].role22=+e.target.value;draw()}
+$('teaLayout').onchange=()=>draw()
+$('orientation').onchange=()=>{for(let a of list){a.x=a.y=0}draw()}
+function landscape(){
+ let n=list.length
+ if(n===1)return [[800,426,620]]
+ if(n===2)return [[322,457,546],[928,457,546]]
+ if(n===3)return [[222,400,390],[625,505,402],[1028,400,390]]
+ let rows=n<=8?2:3,dy=580/rows,res=[]
+ for(let j=0;j<rows;j++){
+ let count=Math.ceil((n-res.length)/(rows-j)),dx=1190/count
+ for(let i=0;i<count;i++)res.push([30+dx*(i+.5),162+dy*(j+.5),Math.min(dx-18,dy-15)])}
+ return res
+}
+
+function tea22(g,W,H,s){
+ const horizontal=wide(),ink='#203e30',gold='#99713b'
+ g.fillStyle='#f6efdc';g.fillRect(0,0,W,H)
+ let grad=g.createLinearGradient(0,0,W,H);grad.addColorStop(0,'#fffbec');grad.addColorStop(1,'#dcc69d');g.fillStyle=grad;g.fillRect(0,0,W,H)
+ let seed=32,r=()=>((seed=seed*16807%2147483647)/2147483647)
+ for(let y=0;y<H;y+=1+r()*4){g.strokeStyle='rgba(125,80,26,'+(.02+r()*.06)+')';g.lineWidth=.3+r();g.beginPath();g.moveTo(0,y);g.bezierCurveTo(W*.35,y+r()*25,W*.6,y-r()*25,W,y);g.stroke()}
+ let footer23=''
+ if(!horizontal){
+ footer23=['storeName','where','date'].map(v=>$(v).value.trim()).filter(Boolean).join('   ·   ')
+ g.fillStyle=ink;g.fillRect(0,0,W,302)
+ g.textAlign='center';g.textBaseline='middle'
+ function center23(t,y,n,m,color){g.font='bold '+n+'px Georgia,"Songti TC","Noto Serif CJK TC",serif';g.fillStyle=color;g.fillText(t,W/2,y,m)}
+ center23('拾光・MOMENT',48,25,450,'#ecc98b')
+ g.fillStyle='#cfae71';for(let x of [217,634])g.fillRect(x,48,149,1.5)
+ center23($('title').value,139,88,890,'#fff8e6')
+ center23($('words').value,245,36,915,'#fff4d7')
+ g.fillStyle='#d2b27e';g.fillRect(0,295,W,2)
+ }else{
+ g.fillStyle=ink;g.beginPath();g.moveTo(0,0);g.lineTo(horizontal?720:860,0);g.lineTo(horizontal?615:755, horizontal?282:242);g.lineTo(0,horizontal?315:270);g.fill()
+ g.save();g.translate(W,0);g.rotate(horizontal?.25:.05)
+ for(let j=0;j<7;j++){let x=-j*28,y=j*23;g.fillStyle=j%2?'#45613799':'#304d33cc';g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x-85,y-27,x-156,y+17);g.quadraticCurveTo(x-60,y+4,x,y);g.fill();g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+4,y+80,x-42,y+137);g.quadraticCurveTo(x-28,y+60,x,y);g.fill()}g.restore()
+ g.textAlign='left';g.textBaseline='middle'
+ function label(t,y,n,max,color){g.fillStyle=color;g.font='bold '+n+'px Georgia,"Songti TC","Noto Serif CJK TC",serif';g.fillText(t,54,y,max)}
+ let info=['storeName','where','date'].map(v=>$(v).value.trim()).filter(Boolean).join('  ·  ')
+ label('M O M E N T    /    茶   事',43,19,490,'#e7c18a')
+ label($('title').value,horizontal?123:111, horizontal?86:83, horizontal?525:675,'#fff8e6')
+ label($('words').value,horizontal?207:180,28, horizontal?530:665,'#fff6dc')
+ label(info,horizontal?256:222,21,530,'#e7c18a')
+ }
+ let order=list.map((a,j)=>[j,a.role22||0,crop(a).width/crop(a).height]).sort((a,b)=>(b[1]||b[2])-(a[1]||a[2]))
+ let slots=horizontal?[[367,558,765,530],[975,223,495,385],[1016,702,362,342]]:[[425,570,895,490],[295,1030,550,397],[786,1095,360,320]]
+ spots=[]
+ order.forEach(([j],idx)=>{
+ let a=list[j],v=MomentLight.adjust(crop(a),a.light),[x,y,m,n]=slots[idx],f=Math.min(m/v.width,n/v.height)*a.z,w=f*v.width,h=f*v.height
+ if(idx===0)x=w/2-7
+ if(idx===2)y=H-h/2+6-(footer23?70:0)
+ x+=a.x;y+=a.y;spots[j]={x,y,w,h}
+ g.save();g.translate(x,y)
+ g.shadowColor='#311d0c66';g.shadowBlur=23*s;g.shadowOffsetY=18*s;g.shadowOffsetX=10*s
+ g.drawImage(v,-w/2,-h/2,w,h);g.shadowColor='#23150488';g.shadowBlur=6*s;g.shadowOffsetY=4*s;g.shadowOffsetX=2*s;g.drawImage(v,-w/2,-h/2,w,h)
+ if(a.name){g.shadowColor='transparent';g.fillStyle=ink;g.fillRect(-w*.32,h/2-60,w*.64,42);g.textAlign='center';g.fillStyle='#fff8e6';g.font='bold 23px serif';g.fillText(a.name,0,h/2-39,w*.6)}
+ g.restore()
+ })
+ if(footer23){g.fillStyle=ink;g.fillRect(0,H-70,W,70);g.textAlign='center';g.font='bold 26px "Songti TC","Noto Serif CJK TC",serif';g.fillStyle='#fff1cf';g.fillText(footer23,W/2,H-35,920)}
+
+}
+function draw(c=C){
+ if(!list.length)return
+ let W=wide()?1250:1000,H=wide()?1250*2/3:1250
+ if(c===C){c.width=wide()?1200:960;c.height=wide()?800:1200}
+ let g=c.getContext('2d'),s=c.width/W,i=$('theme').selectedIndex,[,,en,ink]=palettes[i],bw=bg.width/2,bh=bg.height/2
+ g.save();g.scale(s,s);if(list.length===3&&$('teaLayout').value!=='off'&&($('teaLayout').value==='on'||(i===0&&list.every(a=>a.mode===3)&&list.some(a=>crop(a).width/crop(a).height>1.55)))){tea22(g,W,H,s);g.restore();return}if(wide()){g.save();g.translate(W,0);g.rotate(Math.PI/2);g.drawImage(bg,(i%2)*bw+4,Math.floor(i/2)*bh+4,bw-8,bh-8,0,0,H,W);g.restore()}else g.drawImage(bg,(i%2)*bw+4,Math.floor(i/2)*bh+4,bw-8,bh-8,0,0,1000,1250)
+ if(i===2){g.fillStyle='#18090555';g.fillRect(0,0,W,H)}
+ if(i===1||i===3){g.strokeStyle=i===3?'#af7b42':'#fff7e7';g.lineWidth=2;g.strokeRect(22,22,W-44,H-44)}
+ g.textAlign='center';g.textBaseline='middle'
+ function line(txt,x,y,n,max=800){g.font='bold '+n+'px Georgia,"Songti TC","Noto Serif CJK TC",serif';g.fillStyle=ink;g.fillText(txt,x,y,max)}
+ let single=wide()&&list.length===1
+ if(wide()){let x=single?265:625;line(en,x,single?300:44,19, single?375:710);line($('title').value,x,single?377:105,single?74:79,single?398:800)}
+ else {line(en,500,58,21);line($('title').value,500,133,92,710)}
+ spots=[];let places=wide()?landscape():positions()
+ list.forEach((a,j)=>{
+ let [x,y,m]=places[j],v=MomentLight.adjust(crop(a),a.light),f=m*a.z/Math.max(v.width,v.height),w=f*v.width,h=f*v.height
+ x+=a.x;y+=a.y;spots.push({x,y,w,h})
+ g.save();g.translate(x,y);g.shadowBlur=24*s;g.shadowColor='#2c130c77';g.shadowOffsetX=12*s;g.shadowOffsetY=22*s
+ if(!a.mode){g.fillStyle='#fff9ee';g.beginPath();g.roundRect(-w/2-6,-h/2-6,w+12,h+12,20);g.fill();g.shadowColor='transparent'}
+ g.drawImage(v,-w/2,-h/2,w,h);g.restore()
+ })
+ list.forEach((a,j)=>{if(!a.name)return;let {x,y,h,w}=spots[j];y+=h/2-14;let b=Math.max(40,Math.min(w*.9,40+26*a.name.length));g.fillStyle=i===2?'#392415':'#fff7e6';g.beginPath();g.roundRect(x-b/2,y-20,b,40,20);g.fill();line(a.name,x,y,24,b-22)})
+ if(meet&&list.length>=4&&$('center').value){
+ g.save();g.translate(wide()?625:500,wide()?449:list.length===4?651:684)
+ line($('center').value,0,0,wide()?24:36,wide()?155:245)
+ for(let y of [-43,43]){g.fillRect(-64,y,48,1);g.fillRect(16,y,48,1);g.save();g.translate(0,y);g.rotate(.785);g.fillRect(-4,-4,8,8);g.restore()}g.restore()}
+ let info=['storeName','where','date'].map(v=>$(v).value.trim()).filter(Boolean).join('   ·   ')
+ if(wide()){line($('words').value,single?265:625,single?474:762,30,single?400:900);line(info,single?265:625,single?537:797,22,single?400:860);g.restore();return}
+ line($('words').value,500,info?1149:1175,31,735);line(info,500,1202,23,720);g.restore()
+}
+function sync(){
+ if(meet&&lastN!==list.length)config(list.length)
+ $('center').hidden=!meet||list.length<4;$('demo').hidden=$('preview').hidden=meet;$('cups').hidden=!meet
+ $('label').textContent=meet?'咖啡小聚 · 1～5 人':'甜點與飲品 · 1～12 品'
+ for(let id of ['meet','sweets']){$(id).disabled=false;$(id).setAttribute('aria-pressed',meet===(id==='meet'))}
+
+ let a=list[k];$('role22').value=a.role22||0;$('count').textContent='照片 '+(k+1)+' / '+list.length;$('strip').replaceChildren()
+ list.forEach((v,j)=>{let b=document.createElement('button');b.append(v.im.cloneNode());b.className=j===k?'active':'';b.onclick=()=>{k=j;sync()};$('strip').append(b)})
+ $('shape').options[3].disabled=!a.ai;$('shape').selectedIndex=a.mode;$('name').value=a.name;$('size').value=a.z*100;$('remove').disabled=list.length===1
+ MomentLight.select(a.light);draw();$('msg').textContent='點照片可選取，開啟「移動照片」後拖曳調整位置。'
+}
+MomentLight.bind(()=>draw())
+$('theme').onchange=()=>{if(meet)return draw();let title=$('title').value,words=$('words').value;defaults();if(!palettes.some(t=>t[0]===title))$('title').value=title;if(!palettes.some(t=>t[1]===words))$('words').value=words;draw()}
+for(let id of ['title','where','words','date','storeName'])$(id).oninput=()=>draw()
+$('name').oninput=e=>{list[k].name=e.target.value;draw()}
+$('size').oninput=e=>{list[k].z=e.target.value/100;draw()}
+$('swap').onclick=()=>{let j=(k+list.length-1)%list.length;[list[k],list[j]]=[list[j],list[k]];k=j;sync()}
+$('reset').onclick=()=>{Object.assign(list[k],{z:1,x:0,y:0});sync()}
+$('remove').onclick=()=>{list.splice(k,1);k=Math.min(k,list.length-1);sync()}
+$('move').onclick=()=>{$('move').textContent=C.classList.toggle('move')?'完成移動':'移動照片'}
+C.onpointerdown=e=>{let b=C.getBoundingClientRect(),x=(e.clientX-b.left)*(wide()?1250:1000)/b.width,y=(e.clientY-b.top)*(wide()?1250:1000)/b.width
+ let idx=spots.findLastIndex(p=>Math.abs(x-p.x)<p.w/2&&Math.abs(y-p.y)<p.h/2);if(idx<0)return;k=idx;sync()
+ if(C.classList.contains('move')){C.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,list[k].x,list[k].y,(wide()?1250:1000)/b.width]}}
+C.onpointermove=e=>{if(!drag)return;let a=list[k];a.x=drag[2]+(e.clientX-drag[0])*drag[4];a.y=drag[3]+(e.clientY-drag[1])*drag[4];draw()}
+C.onpointerup=C.onpointercancel=()=>drag=null
+const pad=$('pad')
+function paint(){
+ let g=pad.getContext('2d');g.drawImage(list[k].im,0,0)
+ if(points.length){g.beginPath();for(let pt of points)g.lineTo(...pt);g.lineWidth=pad.width*.007;g.strokeStyle='#43ffc5';g.stroke()}
+ $('ok').disabled=points.length<6
+}
+$('outline').onclick=()=>{points=[];pad.width=list[k].im.width;pad.height=list[k].im.height;paint();$('mask').showModal()}
+$('shape').onchange=e=>{let a=list[k],m=e.target.selectedIndex;if(m===2&&!a.path){e.target.selectedIndex=a.mode;return $('outline').click()}a.mode=m;a.tile=null;draw()}
+let pen=false
+function add(e){let b=pad.getBoundingClientRect();points.push([(e.clientX-b.left)*pad.width/b.width,(e.clientY-b.top)*pad.height/b.height]);paint()}
+pad.onpointerdown=e=>{points=[];pen=true;pad.setPointerCapture(e.pointerId);add(e)}
+pad.onpointermove=e=>{if(pen)add(e)}
+pad.onpointerup=pad.onpointercancel=()=>pen=false
+$('cancel').onclick=()=>$('mask').close()
+$('again').onclick=()=>{points=[];paint()}
+$('ok').onclick=()=>{Object.assign(list[k],{mode:2,path:'M'+points.join(' L')+' Z',tile:null});$('mask').close();sync()}
+for(let id of ['files','more','one'])$(id).onchange=async e=>{
+ let originalMode=meet,files=Array.from(e.target.files),a=[],max=id==='more'?(meet?5:12)-list.length:id==='one'?1:meet?5:12;e.target.value=''
+ for(let file of files.slice(0,max)){try{let src=await new Promise((res,rej)=>{let r=new FileReader;r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})
+ let im=await image(src);if(Math.max(im.width,im.height)>1280){let f=document.createElement('canvas'),s=1280/Math.max(im.width,im.height);f.width=im.width*s;f.height=im.height*s;f.getContext('2d').drawImage(im,0,0,f.width,f.height);im=await image(f.toDataURL('image/png'))}a.push(isolate(im))}catch{}}
+ if(originalMode!==meet)return; if(a.length){if(id==='files'){list=a;k=0}else if(id==='one')list[k]=a[0];else{k=list.length;list.push(...a)}sync()}
+ if(files.length>a.length)$('msg').textContent='最多 '+(meet?5:12)+' 張，未加入 '+(files.length-a.length)+' 張。請確認數量及圖片格式。'
+}
+$('demo').onclick=demo
+$('save').onclick=async()=>{
+ let c=document.createElement('canvas');$('save').disabled=true
+ try{
+ c.width=wide()?3000:2400;c.height=wide()?2000:3000;draw(c)
+ let b=await new Promise(ok=>c.toBlob(ok,'image/png'));if(!b)throw Error()
+ let name=(meet?'MOMENT-Coffee-'+list.length+'-':'MOMENT-Cafe-')+($('theme').selectedIndex+1)+'.png'
+ if(saveDevicePhoto(b,name,$('msg'))||await sharePhoto18(b,name))return
+ url=URL.createObjectURL(b);$('result').src=$('download').href=url;$('download').download=name
+ $('saveHint').textContent='請長按圖片選「儲存影像」，或下載圖片檔。';$('out').showModal()
+ }catch{$('msg').textContent='無法產生圖片，請減少照片數量後重試。'}
+ finally{c.width=c.height=1;$('save').disabled=false}
+}
+$('close').onclick=()=>$('out').close()
+$('out').onclose=()=>{URL.revokeObjectURL(url)}
+Promise.all(assets.map(image)).then(([b,...imgs])=>{bg=b;samples=imgs;$('where').value='台北';$('date').value='2026.12.12';showCups(3)}).catch(()=>$('msg').textContent='無法讀取範例，請用瀏覽器開啟。')
+</script></html>

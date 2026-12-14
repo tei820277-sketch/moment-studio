@@ -1,0 +1,661 @@
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>拾光 MOMENT R11.4 ｜圍桌饗宴</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#452d22;font:16px system-ui}main{max-width:1170px;margin:auto;padding:16px}header,nav{display:flex;align-items:center;justify-content:space-between;gap:6px}header{margin-bottom:16px;font: bold 19px Georgia;letter-spacing:2px}section{display:grid;grid-template-columns:1fr 320px;gap:18px}canvas{width:100%;border-radius:14px;display:block;cursor:pointer}aside{background:#fffcf7;padding:16px;border-radius:16px}button,label.pick,input,select{background:#f6eee3;color:inherit;border:1px solid #dfd2bd;border-radius:9px;font:inherit;padding:8px;cursor:pointer}button:disabled{opacity:.4}b{color:#862c21}input,select{display:block;width:100%;margin:5px 0 10px;accent-color:#852d20}input[type=range]{padding:0}#save,.pick{background:#842c22!important;color:white!important;border:0}p,small{font-size:13px;line-height:1.6;color:#785946}hr{border:0;border-top:1px solid #dfd2bd;margin:16px 0}nav>*{flex:1;text-align:center;font-size:14px!important}img{width:100%}@media(max-width:770px){section{display:block}main{padding:10px}aside{margin-top:8px}header{font-size:15px}}
+
+[hidden],#demo,#ref{display:none!important}main{max-width:935px}header{color:#782e1c}#pic,#c{max-width:min(100%,52vh);margin:auto;display:block;box-shadow:0 6px 20px #48261033;border-radius:12px}#tools{margin:14px 0 6px}#tools>*{padding:12px 2px;font-size:15px!important}#tools label{background:#eee1d2!important;color:#6e231d!important}summary{cursor:pointer;padding:14px 0;font-weight:bold}details{border-bottom:1px solid #eadccc}aside{padding:4px 15px}#statusText,#hint{text-align:center;margin:8px}dialog{padding:15px;background:#fffaf0;color:#57291e;border:0;border-radius:18px;width:min(94%,510px)}dialog::backdrop{background:#170b09aa}#product{display:block;max-height:60vh;width:auto;max-width:100%;margin:auto;object-fit:contain;-webkit-touch-callout:default}dialog a{color:#76291d;padding:9px}nav button{min-height:44px}
+body{background:#eff3ed;color:#21483e}#save,.pick,#applyMask{background:#245b4e!important}button,label.pick,input,select{min-width:0;min-height:44px;border-color:#bbcfc4;background:#f9fcf7}#dish{font-size:16px!important}#split{max-height:92dvh;overflow:auto}#split canvas{max-height:26dvh}#series{color:#174939;font-weight:600}#tools{margin:10px 0}#dish{margin:0}#c{height:auto}#statusText{color:#39594e}nav{flex-wrap:wrap}nav>*{flex:1 1 auto}#tools>*{flex:1 1 27%;padding:10px 3px}#line{accent-color:#245b4e}@media(max-width:440px){header{letter-spacing:0}main{padding:10px 10px 32px}} </style><style>.top17{position:sticky;top:0;z-index:55;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 3px;background:#123c34;font:700 16px system-ui;box-shadow:0 2px 8px #18251b24}.top17 b{font:900 20px system-ui;color:#133b32;padding:4px 9px;border-radius:7px;background:#ffdb82;margin-right:5px}.top17 a{color:white;text-decoration:none;padding:11px 8px;border-radius:8px}.top17 a[aria-current]{background:#ffffff27;color:#ffedba}@media(max-width:365px){.top17{gap:2px;font-size:14px}.top17 a{padding:11px 5px}}</style><div class="top17" role="navigation" aria-label="拾光版本與分類"><b>R11.4</b><a href="./?v=r114">首頁</a><a href="cafe.html?v=r114">咖啡甜點</a><a aria-current="page" href="banquet.html?v=r114">圍桌料理</a></div><script src="save18.js?v=r114"></script><main><header><a href="./" style="color:inherit;text-decoration:none">‹ 拾光 MOMENT</a> <small>圍桌料理</small></header><section><div>
+<div id=wait><img id=pic alt="青瓷茶席示範海報" src="banquet/jade.webp"><p id=hint>正在準備青瓷茶席…</p></div>
+<select aria-label="海報款式" id="series" style="width:100%;margin-bottom:8px"><option>御宴金紅</option><option>暖木圍桌</option><option selected>青瓷茶席</option><option>深藍夜宴</option></select><canvas hidden id=c width=1080 height=1440></canvas>
+<nav id=tools hidden><label class=pick>匯入照片<input hidden type=file id=files multiple accept="image/*"></label><button id=save>儲存照片</button><button id=share>分享作品</button></nav>
+<nav id=handbar hidden><button id=hand>手勢調整</button><button id=home>恢復智慧裝盤</button></nav><small hidden id=guide>單指移動、雙指縮放、雙擊復原。調整後點「完成調整」。</small><nav><button id=divide disabled>拆分所選照片</button><input id=dish disabled aria-label="菜名" maxlength=14 placeholder="輸入菜名" style="width:48%"></nav>
+<dialog id=split><header>智慧拆菜</header><p id=reason></p><select id=axis><option>上下拆分</option><option>左右拆分</option></select><div style="display:flex;gap:2%;margin:12px 0"><canvas id=part0 style="width:49%;height:23vh;object-fit:contain"></canvas><canvas id=part1 style="width:49%;height:23vh;object-fit:contain"></canvas></div>分界 <span id=percent></span><input style="width:100%" type=range id=line min=10 max=90><nav><button id=leave>保留原圖</button><button id=accept style="color:white;background:#244e43">拆成兩道</button></nav></dialog><button id=undo hidden>復原上次換照或移除</button><p id=statusText role=status></p><button hidden id=demo></button><button hidden id=ref></button>
+<nav id=paging hidden><button id=back>上一頁</button><span id=page></span><button id=next>下一頁</button></nav>
+<dialog id=out><header>儲存作品<button id=done>完成</button></header><img id=product alt="高清成品"><p id=tips></p><nav><a id=download>下載圖片檔</a><button id=send>分享圖片</button></nav></dialog>
+</div>
+<aside hidden id=panel><details><summary>海報樣式與文字</summary><p>匯入照片會取代整桌。只換一道請點菜，再選「更換單張」。</p><div id=words></div></details><details><summary>智慧光影 · 預設自動校正</summary><fieldset id="lighting"></fieldset><button id="allLights">套用光影設定到全桌</button><script src="moment-light.js"></script></details><details id=edit><summary id=num>調整料理</summary><p>點選圖中的料理，調整盤內取景。</p><nav><button id=prev>往前換</button><button id=turn>旋轉</button><button id=after>往後換</button></nav>
+縮放<input type=range min=.65 max=2.8 step=.01 id=z>水平<input type=range min=-1 max=1 step=.01 id=x>垂直<input type=range min=-1 max=1 step=.01 id=y>
+<button hidden id=brush style="width:100%;margin-bottom:10px;background:#80271d;color:white">修整去背邊緣</button>
+<dialog id=maskDialog><header>料理修邊<button id=cancelMask>取消</button></header><p id=problem></p><canvas id=pad style="touch-action:none;background-size:100% 100%;max-width:100%;max-height:43vh;width:auto;height:auto;margin:auto"></canvas><select id=paintMode><option>擦除背景</option><option>補回食物</option><option>圈選保留</option></select>筆刷大小<input type=range id=radius min=2 max=24 value=9><nav><button id=strokeUndo>退一筆</button><button id=reauto>重新去背</button><button id=applyMask style="background:#80271d;color:white">套用</button></nav></dialog>
+<nav><label class=pick>更換單張<input style="display:none" id=one type=file accept="image/*"></label><button id=del>移除</button></nav><hr>全桌風格<select id=styleMode><option>柔彩去背</option><option>智慧裝盤</option><option>保留原照</option></select><small>新照片可用「修整去背邊緣」擦除或補回，若有誤刪可選「保留原照」。輸出目前頁面 長邊 3000 px。</small></details></aside></section></main>
+<script>
+const data=Array(15).fill(null).concat(["banquet/d15.webp","banquet/d16.webp","banquet/jade.webp","banquet/moon.webp"]),$=id=>document.getElementById(id),C=$('c'),ctx=C.getContext('2d'),pi=Math.PI,fields=['圍桌饗宴','台北','聚餐留念','2026.12.12','好菜上桌，幸福滿席'].map((v,i)=>{let a=document.createElement('input');a.value=v;a.title=a.placeholder=['標題','地點','活動','日期','心情'][i];$('words').append(a);a.oninput=()=>{reference=false;draw()};return a})
+let arr=[],p=0,k=0,reference=false,spots=[],sample,notice='',wood
+async function load(src){let im=new Image;im.src=src;await im.decode();return im}
+function item(im,z=1.2,t=0){return {im,z,x:0,y:0,t}}
+function reset(){p=k=0;sync()}
+const red=()=>$('series').selectedIndex===0
+const size=()=>red()&&arr.length>14?Math.ceil(arr.length/Math.ceil(arr.length/9)):14
+const light=a=>a.light??={mode:0,t:[0,0,0,0]}
+MomentLight.bind(sync)
+$('allLights').onclick=()=>{let v=JSON.stringify(light(arr[k]));for(let a of arr)a.light=JSON.parse(v);sync()}
+$('series').onchange=()=>{p=Math.floor(k/size());sync()}
+let history8=null
+function backup(){history8={arr:arr.slice(),p,k};$('undo').hidden=false}
+$('undo').onclick=()=>{if(!history8)return;({arr,p,k}=history8);history8=null;$('undo').hidden=true;notice='已復原。';sync()}
+let draft=[],painting=null,baseMask,working
+const pad=$('pad'),pc=pad.getContext('2d')
+
+function ring9(c,pts,w,h){
+ c.beginPath();for(let [x,y] of pts)c.lineTo(x*w,y*h);c.closePath()
+}
+function validRing(a){
+ if(a.points.length<3)return false
+ let sum=0,prev=a.points.at(-1);for(let pt of a.points){sum+=prev[0]*pt[1]-prev[1]*pt[0];prev=pt}
+ return Math.abs(sum)>.001
+}
+$('paintMode').onchange=()=>{$('radius').disabled=$('paintMode').selectedIndex===2;$('problem').textContent=$('radius').disabled?'沿食物外緣畫一圈，放手後自動閉合。圈內保留原照，圈外全部移除。':'暗紅遮罩代表會移除的部分。'}
+function repaint(){
+ let w=pad.width,h=pad.height
+ pc.clearRect(0,0,w,h);pc.drawImage(baseMask,0,0)
+ for(let a of draft){
+ if(!a.ring){for(let pt of a.points)dab(a,pt);continue}
+ if(!validRing(a))continue
+ pc.clearRect(0,0,w,h);pc.save();ring9(pc,a.points,w,h);pc.clip();pc.drawImage(working.im,0,0,w,h);pc.restore()
+ }
+}
+function dab(a,[x,y]){
+ let w=pad.width,h=pad.height
+ pc.save();pc.beginPath();pc.arc(x*w,y*h,a.r*Math.min(w,h),0,7);pc.clip()
+ if(a.on)pc.drawImage(working.im,0,0,w,h);else pc.clearRect(0,0,w,h)
+ pc.restore()
+}
+$('brush').onclick=()=>{
+ working=arr[k];draft=(working.strokes||[]).slice()
+ baseMask=photo({...working,strokes:[]},true)
+ pad.width=baseMask.width;pad.height=baseMask.height
+ pad.style.backgroundImage='linear-gradient(#42130fc9,#42130fc9),url('+working.im.toDataURL('image/jpeg',.7)+')'
+ repaint();$('problem').textContent='暗紅遮罩代表會移除的部分。';$('paintMode').onchange();$('maskDialog').showModal()
+}
+pad.onpointerdown=e=>{if(painting)return;pad.setPointerCapture(e.pointerId);painting={ring:$('paintMode').selectedIndex===2,on:$('paintMode').selectedIndex===1,r:+$('radius').value/200,points:[]};draft.push(painting);pad.onpointermove(e)}
+pad.onpointermove=e=>{if(!painting)return;let b=pad.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height,[u,v]=painting.points.at(-1)||[x,y],n=Math.max(1,Math.ceil(Math.hypot(x-u,y-v)/painting.r*2))
+ for(let i=1;i<=n;i++){let pt=[u+(x-u)*i/n,v+(y-v)*i/n];painting.points.push(pt);if(painting.ring){pc.save();pc.lineWidth=4;pc.strokeStyle='#24f4cd';pc.beginPath();pc.moveTo(u*pad.width,v*pad.height);pc.lineTo(pt[0]*pad.width,pt[1]*pad.height);pc.stroke();pc.restore()}else dab(painting,pt)}}
+pad.onlostpointercapture=pad.onpointerup=pad.onpointercancel=()=>{if(painting?.ring){if(!validRing(painting)){draft.pop();$('problem').textContent='圈選範圍太小，請沿食物外圍畫一圈。'}repaint()}painting=null}
+$('strokeUndo').onclick=()=>{draft.pop();repaint()}
+$('reauto').onclick=()=>{draft=[];repaint()}
+$('cancelMask').onclick=()=>$('maskDialog').close()
+$('applyMask').onclick=()=>{
+ let trial={...working,strokes:draft,cache:null},check=photo(trial,true)
+ if(!check.getContext('2d').getImageData(0,0,check.width,check.height).data.some((v,i)=>i%4===3&&v>128)){$('problem').textContent='請先補回料理，或點「重新去背」。';return}
+ working.strokes=draft;working.cache=null;$('styleMode').selectedIndex=0;$('maskDialog').close();sync()
+}
+$('maskDialog').onclose=()=>{painting=baseMask=working=null;pad.style.backgroundImage='none'}
+
+function sync(){$('handbar').hidden=false;$('divide').disabled=$('dish').disabled=false;$('dish').value=arr[k].name||'';$('dish').hidden=theme()<2;$('brush').hidden=sample.includes(arr[k].im);$('paging').hidden=arr.length<=size();reference=false;let a=arr[k];MomentLight.select(light(a));for(let id of ['x','y','z'])$(id).value=a[id];$('num').textContent='調整料理 · '+(k+1)+' ／ '+arr.length;$('del').disabled=arr.length<2;$('back').disabled=!p;$('next').disabled=(p+1)*size()>=arr.length;$('page').textContent=(p+1)+' / '+Math.ceil(arr.length/size());draw()}
+const outlines=[
+'21 52 62 45 126 55 134 133 20 135',
+'169 53 213 32 250 20 280 50 308 56 303 114 268 144 204 146 184 119 186 83 168 75',
+'337 53 367 12 379 22 408 12 421 33 455 17 468 50 443 88 435 148 416 141 417 159 366 159 367 140 347 146 340 86 346 84',
+'511 59 535 50 546 25 565 31 578 23 598 56 611 62 604 78 627 90 607 117 593 139 559 146 520 136',
+'659 84 672 38 709 22 738 25 767 47 772 84 757 99 768 124 736 116 729 143 706 125 679 131',
+'3 238 11 207 33 185 58 175 93 175 117 183 144 208 150 254 137 286 109 309 74 315 42 307 15 283',
+'177 225 191 191 216 175 236 178 275 190 286 213 269 254 263 284 226 292 208 279 179 273',
+'328 244 340 202 358 193 384 168 406 192 458 183 469 219 449 251 455 287 399 282 386 289 358 270 331 265',
+'497 218 524 204 549 183 594 200 629 207 631 231 600 260 606 280 574 283 522 276 518 243',
+'657 242 668 209 702 179 729 183 758 203 776 249 748 283 701 294 668 277',
+'34 429 40 392 35 369 46 362 60 382 82 376 115 378 133 446 99 457 46 452',
+'182 402 199 368 236 337 270 348 262 363 301 395 264 445 229 454 198 435',
+'357 378 375 328 397 352 418 328 427 355 447 350 425 418 451 429 446 440 416 442 415 457 392 432 375 439',
+'527 357 544 335 564 334 592 367 590 416 562 454 532 423'
+]
+function outline(i,pts){outlines[i]=pts.map((v,j)=>v*.16+(j%2?Math.floor(i/5):i%5)*160).join(' ')}
+outline(2,[102,418,123,325,144,238,211,147,276,81,314,113,347,187,369,208,408,148,493,95,530,116,592,98,615,148,649,251,684,191,772,114,821,110,868,155,915,268,918,348,871,453,821,570,783,643,741,670,670,667,632,625,618,462,600,422,568,588,537,635,478,645,430,623,403,560,372,403,348,418,307,607,274,649,208,647,175,600])
+outline(5,[158,590,170,530,211,492,265,477,327,483,345,435,380,398,431,401,480,441,504,522,548,512,562,547,516,641,453,695,432,732,514,725,536,697,607,699,669,731,724,788,705,833,616,846,548,814,471,864,375,867,361,817,266,798,220,758,228,709,179,663])
+outline(10,[222,311,237,285,267,261,304,274,326,343,371,391,409,399,425,444,461,398,511,370,583,356,636,387,689,396,742,348,769,400,790,520,805,652,827,746,808,787,745,798,683,783,635,737,648,844,551,852,452,844,425,810,416,866,380,858,307,802,268,736,227,662,217,605,227,536,249,442,252,376])
+function cut(f,id){
+let w=f.width,h=f.height,m=document.createElement('canvas');m.width=w;m.height=h;let g=m.getContext('2d'),q=f.getContext('2d'),b=q.getImageData(0,0,w,h),d=b.data
+g.beginPath()
+if(id>=0){let pts=outlines[id].split(' ').map(Number);for(let j=0;j<pts.length;j+=2)g.lineTo((pts[j]-id%5*160)*w/160,(pts[j+1]-Math.floor(id/5)*160)*h/160)}
+else g.ellipse(w/2,h/2,w*.44,h*.43,0,0,2*pi)
+g.closePath();g.fill();let alpha=g.getImageData(0,0,w,h).data,seen=new Uint8Array(w*h),queue=new Int32Array(w*h),end=0,keep=[2,5].includes(id)
+function push(i){if(i<0||i>=seen.length||seen[i])return
+let j=i*4,r=d[j],a=d[j+1],l=d[j+2],sat=Math.max(r,a,l)-Math.min(r,a,l)
+if(!alpha[j+3]||(!keep&&sat<(id===3||id===7?13:29)&&r>110)){seen[i]=1;queue[end++]=i}}
+for(let i=0;i<w*h;i++)if(!alpha[4*i+3])push(i)
+let minX=w,minY=h,maxX=0,maxY=0
+for(let n=0;n<end;n++){let i=queue[n];push(i+1);push(i-1);push(i+w);push(i-w)}
+if(end>w*h*.92&&id<0)seen.fill(0)
+for(let i=0;i<w*h;i++){let j=i*4;if(seen[i]||!alpha[j+3]){d[j+3]=0;continue}
+let X=i%w,Y=Math.floor(i/w);minX=Math.min(minX,X);maxX=Math.max(maxX,X);minY=Math.min(minY,Y);maxY=Math.max(maxY,Y)
+let edge=Math.min(48,(Math.abs(d[j+1]-d[j+13])+Math.abs(d[j+1]-d[j+12*w+1])||0)*.28)
+for(let k=0;k<3;k++)d[j+k]=Math.sqrt(d[j+k]/255)*82+d[j+k]*.76-edge}
+if(maxX<=minX||maxY<=minY)return f
+q.putImageData(b,0,0);m.width=maxX-minX+1;m.height=maxY-minY+1;g.drawImage(f,-minX,-minY);return m}
+
+function isolate(d,w,h,strokes,raw){
+ const N=w*h,seen=new Uint8Array(N),q=new Int32Array(N),labels=new Int32Array(N)
+ let tail=0
+ function offer(i){
+ if(seen[i])return
+ const j=i*4,r=d[j],g=d[j+1],b=d[j+2],delta=Math.max(r,g,b)-Math.min(r,g,b)
+ let R=(i%w/w-.5)**2+((i/w|0)/h-.5)**2; if(R>.239||!d[j+3]||(delta<39&&r>68&&g>65&&b>50)){seen[i]=1;q[tail++]=i}
+ }
+ for(let x=0;x<w;x++){offer(x);offer(N-w+x)}
+ for(let y=0;y<h;y++){offer(y*w);offer(y*w+w-1)}
+ function around(i,fn){if(i%w)fn(i-1);if(i%w<w-1)fn(i+1);if(i>=w)fn(i-w);if(i<N-w)fn(i+w)}
+
+ // Locate porcelain even if entirely surrounded by a tabletop.
+ let red=0,probes=0
+ for(let i=0;i<N;i+=53){let j=4*i;if(d[j]>90&&d[j]>d[j+1]*2&&d[j]>d[j+2]*1.7)red++;probes++}
+ if(red/probes<.12){
+ for(let i=0;i<N;i++){
+ let j=4*i,rr=(i%w/w-.5)**2+((i/w|0)/h-.5)**2
+ if(rr<.043)continue
+ let r=d[j],g=d[j+1],b=d[j+2]
+ if(g>82&&Math.abs(r-b)<(rr>.094?42:31)&&Math.abs(g-b)<26&&!seen[i]){seen[i]=1;q[tail++]=i}
+ }}
+ for(let n=0;n<tail;n++)around(q[n],offer)
+ if(red/probes<.12){
+ // Find broad pale porcelain bands along radial profiles, smooth across nearby angles.
+ const bins=360,D=Math.min(w,h),limits=[]
+ for(let a=0;a<bins;a++){
+ let u=Math.cos(a*Math.PI/180),v=Math.sin(a*Math.PI/180),run=0,limit=.49
+ for(let z=.19;z<.49;z+=1/D){
+ let i=4*(Math.floor((.5+u*z)*w)+w*Math.floor((.5+v*z)*h)),r=d[i],g=d[i+1],b=d[i+2]
+ run=g>94&&Math.max(r,g,b)-Math.min(r,g,b)<43?run+1:0
+ if(run>D*.042){limit=z-run/D+.014;break}
+ }
+ limits.push(limit)
+ }
+ const smooth=limits.map((_,a)=>Array.from({length:17},(_,j)=>limits[(a+j+352)%360]).sort((x,y)=>x-y)[9])
+ for(let i=0;i<N;i++){
+ let x=i%w/w-.5,y=(i/w|0)/h-.5
+ if(x*x+y*y>.04&&Math.hypot(x,y)>smooth[(Math.round(Math.atan2(y,x)*180/Math.PI)+360)%360])seen[i]=1
+ }
+ }
+ // Split fragile bridges before ranking connected components.
+ const rim=seen.slice(),gap=Math.max(2,Math.round(Math.min(w,h)/160))
+ for(let i=gap*w;i<N-gap*w;i++){
+ if(!seen[i]&&(rim[i-gap]||rim[i+gap]||rim[i-w*gap]||rim[i+w*gap]))seen[i]=1
+ }
+ let label=0,best=0,score=0,groups=[]
+ function add(i){if(!seen[i]&&!labels[i]){labels[i]=label;q[tail++]=i}}
+ for(let i=0;i<N;i++){
+ if(seen[i]||labels[i])continue
+ label++;tail=0;add(i);let core=0,edge=0,near=2
+ for(let n=0;n<tail;n++){let t=q[n],x=t%w,y=(t/w)|0,r=((x/w-.5)**2+(y/h-.5)**2)
+ near=Math.min(near,r);if(r<.067)core++;if(x===0||y===0||x===w-1||y===h-1)edge++;around(t,add)}
+ let rank=(core+tail*.024)/(1+edge/80)
+ if(rank>score){best=label;score=rank}
+ groups[label]=tail>N*.002&&near<.023&&edge<Math.min(w,h)*.12
+ }
+ const keep=new Uint8Array(N)
+ for(let i=0;i<N;i++)keep[i]=labels[i]&&(labels[i]===best||groups[labels[i]])?255:0
+ if(score<N*.006||groups.length===2&&tail>N*.85){
+ for(let i=0;i<N;i++)keep[i]=(((i%w/w-.5)**2+((i/w|0)/h-.5)**2)<.21)?255:0}
+
+ const coreMask=keep.slice()
+ for(let i=gap*w;i<N-gap*w;i++)if(!rim[i]&&(coreMask[i-gap]||coreMask[i+gap]||coreMask[i-w*gap]||coreMask[i+w*gap]))keep[i]=255
+ // Refine on the ungraded pixels so porcelain and wood retain their original hues.
+ if(raw){
+ const redRows=new Float32Array(h),whiteRows=new Float32Array(h)
+ let leafy=0,topRed=0,bottomRed=0
+ for(let i=0;i<N;i++){
+ const j=i*4,x=i%w,y=i/w|0,r=raw[j],g=raw[j+1],b=raw[j+2]
+ if(r>106&&r>g*2.2&&r>b*1.85){redRows[y]++;if(y<h*.35)topRed++;if(y>h*.57)bottomRed++}
+ if(g>r*1.13&&g>b*1.23&&y<h*.6)leafy++
+ if(x>w*.12&&x<w*.88&&g>143&&Math.max(r,g,b)-Math.min(r,g,b)<32)whiteRows[y]++
+ }
+ const stand=bottomRed>N*.074&&topRed<bottomRed*.55&&leafy>N*.018
+ if(stand){
+ // Reconstruct filled cones from the connected dark wrapper, leaving the pedestal behind.
+ const shell=new Uint8Array(N),line=new Int32Array(N)
+ let end=0,stop=h
+ for(let y=Math.floor(.53*h);y<h;y++)if(redRows[y]>w*.51){stop=y;break}
+ for(let y=Math.floor(.05*h);y<stop;y++)for(let x=Math.floor(.085*w);x<.933*w;x++){
+ let i=y*w+x,j=i*4,r=raw[j],g=raw[j+1],b=raw[j+2]
+ if((g<112&&r<113&&b<99&&r<g*1.6+17)||(g>r*1.08&&g>b*1.24))shell[i]=1
+ }
+ let out=new Uint8Array(N),area=0
+ for(let i=0;i<N;i++)if(shell[i]){
+ end=1;line[0]=i;shell[i]=0;let hits=0
+ for(let n=0;n<end;n++){let t=line[n],y=t/w|0
+ if(y>.38*h&&y<.59*h)hits++
+ around(t,u=>{if(shell[u]){shell[u]=0;line[end++]=u}})
+ }
+ if(end>N*.009&&hits>N*.003)for(let n=0;n<end;n++){out[line[n]]=255;area++}
+ }
+ if(area>N*.063){
+ for(let x=0;x<w;x++){
+ let first=-1,last=-1
+ for(let y=0;y<stop;y++)if(out[y*w+x]){if(first<0)first=y;last=y}
+ if(first>=0)for(let y=first;y<=last;y++)out[y*w+x]=255
+ }
+ for(let y=0;y<stop;y++){
+ let last=-1
+ for(let x=0;x<w;x++)if(out[y*w+x]){if(last>=0&&x-last<w*.062)out.fill(255,y*w+last,y*w+x);last=x}
+ }
+ keep.set(out)
+ }
+ }else if(red/probes<.12){
+ // Only trim a horizontal table band when a wide light rim separates it from the meal.
+ let start=0
+ for(let y=Math.floor(.1*h);y<.34*h;y++){
+ if(whiteRows[y]>.52*w&&whiteRows[y+2]>.5*w){start=y;break}
+ }
+ if(start){
+ let wood=0
+ for(let i=0;i<start*w;i+=4){let j=4*i;if(raw[j]-raw[j+2]>33&&raw[j]>raw[j+1])wood++}
+ if(wood>start*w*.08){
+ keep.fill(0,0,start*w)
+ for(let y=start;y<start+h*.065;y++)for(let x=0;x<w;x++){
+ let i=y*w+x,j=i*4
+ if(raw[j+1]>120&&Math.abs(raw[j]-raw[j+2])<38)keep[i]=0
+ }
+ }
+ }
+ // Rejoin richly coloured food islands flanked by the two white edges of a plate.
+ for(let y=Math.max(start,Math.floor(.22*h));y<h*.87;y++){
+ let L=0,R=0
+ for(let x=0;x<w;x+=3){
+ let j=4*(y*w+x),r=raw[j],g=raw[j+1],b=raw[j+2]
+ if(g>130&&Math.max(r,g,b)-Math.min(r,g,b)<32){if(x<w*.22)L++;if(x>w*.78)R++}
+ }
+ if(L<w*.022||R<w*.022)continue
+ let last=-1
+ for(let x=Math.floor(.13*w);x<w*.87;x++){
+ let i=y*w+x,j=i*4,r=raw[j],g=raw[j+1],b=raw[j+2]
+ if((r-b>42&&r>g*1.16&&r>b*1.58)||(g>b*1.45&&g>r*1.1)||(r<88&&g<67&&b<58)){
+ if(last>=0&&x-last<w*.055)keep.fill(255,y*w+last,i+1)
+ last=x
+ }
+ }
+ }
+ }
+ }
+ for(let line of strokes||[]){
+ if(line.ring){
+ let mask=document.createElement('canvas');mask.width=w;mask.height=h;let mc=mask.getContext('2d');ring9(mc,line.points,w,h);mc.fill()
+ let alpha=mc.getImageData(0,0,w,h).data;for(let i=0;i<N;i++)keep[i]=alpha[4*i+3];continue
+ }
+ let r=line.r*Math.min(w,h)
+ for(let [u,v] of line.points){let cx=u*w,cy=v*h
+ for(let y=Math.max(0,Math.floor(cy-r));y<=Math.min(h-1,cy+r);y++){
+ let t=Math.sqrt(Math.max(0,r*r-(y-cy)**2));keep.fill(line.on?255:0,y*w+Math.max(0,Math.ceil(cx-t)),y*w+Math.min(w,Math.floor(cx+t)+1))}}}
+ let x0=w,y0=h,x1=0,y1=0
+ for(let i=0;i<N;i++){
+ let x=i%w,y=i/w|0,v=keep[i]
+ if(x&&x<w-1&&y&&y<h-1)v=(v*4+keep[i-1]+keep[i+1]+keep[i-w]+keep[i+w])/8
+ d[i*4+3]=Math.min(d[i*4+3],v);if(v>128){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+ }
+ return [x0,y0,x1-x0+1,y1-y0+1]
+}
+function freeCut(f,strokes,full=false){
+ let w=f.width,h=f.height,q=f.getContext('2d'),b=q.getImageData(0,0,w,h),[x,y,W,H]=isolate(b.data,w,h,strokes,f.raw)
+ if(W<2||H<2){if(!full)throw Error('empty');q.putImageData(b,0,0);return f}
+ q.putImageData(b,0,0);if(full)return f
+ let v=document.createElement('canvas');v.width=W;v.height=H;v.getContext('2d').drawImage(f,-x,-y);return v
+}
+
+function photo(a,full=false){
+let mode=full?0:$('styleMode').selectedIndex;let key=JSON.stringify(light(a));if(!full&&a.cache&&a.mode===mode&&a.key===key)return a.cache
+let f=document.createElement('canvas'),g=f.getContext('2d'),im=a.im,s=900/Math.max(im.width,im.height);f.width=im.width*s;f.height=im.height*s;g.drawImage(im,0,0,f.width,f.height)
+if(!mode){let b=g.getImageData(0,0,f.width,f.height),d=b.data,u=d.slice(),w=f.width*4;f.raw=u
+for(let i=w*2+8;i<d.length-w*2-8;i+=4){let r=u[i],h=u[i+1],l=u[i+2],n=1
+for(let j of [i-8,i+8,i-w*2,i+w*2,i-4-w,i+4+w,i+4-w,i-4+w])if(Math.abs(u[j+1]-u[i+1])<28){r+=u[j];h+=u[j+1];l+=u[j+2];n++}
+let avg=(r+h+l)/3/n,grain=Math.sin(i*37)*2
+for(let [m,v] of [[0,r],[1,h],[2,l]])d[i+m]=Math.round((v/n*1.13-avg*.13)/9)*8.6+[17,10,2][m]+grain}g.putImageData(b,0,0)}
+if(full)return freeCut(f,a.strokes,true)
+a.mode=mode;a.key=key;let result=f
+if(!mode){let id=sample.indexOf(im);if(id>=0)result=cut(f,id);else try{result=freeCut(f,a.strokes)}catch{}}
+return a.cache=MomentLight.adjust(result,light(a))}
+function royal(g,list){
+ g.scale(1000/1086,1000/1086);g.drawImage(sample[16],0,0,1086,1448)
+ const slots=[[166,467,220,166,.31],[394,447,227,136,0],[645,425,251,182,0],[909,480,238,169,.03],[181,693,257,189,.13],[539,695,380,219,-.38],[904,701,171,299,.93],[190,936,278,181,-.1],[526,954,134,313,-1.23],[863,940,297,209,.06],[165,1161,215,164,.08],[410,1160,219,177,.09],[647,1167,189,143,.2],[905,1176,139,230,1.73]]
+ const order=[0,5,9,10,2,8,1,11,3,7,13,12,6,4]
+ spots=[]
+ for(let j of [0,1,2,3,4,6,5,7,8,9,10,11,12,13]){
+ let [x,y,w,h,ang]=slots[j],idx=order[j],a=list[idx]
+ spots[idx]=[x/1.086,y/1.086];boxes[idx]=[w/1.086,h/1.086,ang]
+ g.save();g.translate(x,y);g.rotate(ang);serve(g,a,j,w,h,true);g.restore()
+ }
+ let [title,l,e,d,m]=fields.map(a=>a.value.trim())
+ g.textAlign='center';g.textBaseline='middle'
+ function label(str,y,sz,max){g.font='bold '+sz+'px Georgia,"Songti TC","Noto Serif CJK TC",serif';g.fillStyle='#ffe7ad';g.fillText(str,543,y,max)}
+ if(title!=='滿漢盛宴'){let b=g.createLinearGradient(0,90,0,287);b.addColorStop(0,'#260303');b.addColorStop(1,'#470604');g.fillStyle=b;g.fillRect(178,91,728,191);label(title,180,138,695)}
+ label(m,305,41,487);label([[l,e].filter(Boolean).join(' · '),d].filter(Boolean).join('   '),1361,37,597)
+ $('statusText').textContent=notice+'滿漢盛宴 · 14 道 ｜ 已選第 '+(k+1)+' 張'
+}
+
+function feast(g,list){
+ let n=list.length,rows=n===1?[1]:n===2?[1,1]:n===3?[2,1]:n===4?[2,2]:n===5?[2,1,2]:n<=9?[Math.floor(n/3),Math.ceil(n/3),n-Math.floor(n/3)-Math.ceil(n/3)]:n===10?[3,2,2,3]:n===11?[3,2,3,3]:n===12?[3,3,3,3]:n===13?[4,3,3,3]:[4,3,3,4]
+ let gold='#efc67d',bg=g.createRadialGradient(480,650,30,500,690,850);bg.addColorStop(0,'#b31d15');bg.addColorStop(.62,'#690f0c');bg.addColorStop(1,'#270506');g.fillStyle=bg;g.fillRect(0,0,1000,1334)
+ g.strokeStyle=gold;for(let i of [13,21]){g.lineWidth=i===13?4:1.4;g.strokeRect(i,i,1000-i*2,1333-i*2)}
+ for(let x of [70,930])for(let y of [73,1260]){g.save();g.translate(x,y);for(let i=0;i<5;i++){g.rotate(Math.PI*2/5);g.beginPath();g.ellipse(0,19,11,16,0,0,7);g.stroke()}g.restore()}
+ let [title,l,e,d,m]=fields.map(a=>a.value.trim())
+ let auto=arr.length>14?(p?'幸福滿席':'美味開席'):({3:'招牌三味',6:'六味雅宴',9:'九味盛宴'})[n]||(n>9?'滿漢盛宴':'圍桌饗宴')
+ function line(t,y,size,width){g.fillStyle=gold;g.font='bold '+size+'px Georgia,"Songti TC","Noto Serif CJK TC",serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,500,y,width)}
+ line('拾 光   ·   M O M E N T',69,25,700);line(title==='滿漢盛宴'?auto:title,152,101,805);line(m,243,33,790)
+ g.fillRect(175,284,650,1.5);g.fillRect(175,1216,650,1.5);line([l,e,d,arr.length>14?(p+1)+' / '+Math.ceil(arr.length/14):''].filter(Boolean).join('  ·  '),1260,31,795)
+ spots=[];if(n===14)list=[0,5,9,10,2,8,1,11,3,7,13,12,6,4].map(i=>list[i]);let j=0,dy=906/rows.length
+ rows.forEach((count,row)=>{for(let col=0;col<count;col++,j++){
+ let hero=count===3&&col===1&&row===1,dx=922/count,X=39+dx*(col+.5),Y=298+(row+.5)*dy+(col%2?12:-7),w=dx*(hero?1.15:.97),h=Math.min(dy*.98,w*.83)
+ let a=list[j];spots[n===14?[0,5,9,10,2,8,1,11,3,7,13,12,6,4][j]:j]=[X,Y];let tilt=(col%2?1:-1)*.13;boxes[j]=[w,h,tilt];g.save();g.translate(X,Y);g.rotate(tilt);serve(g,a,j,w,h);g.restore()
+ }})
+ $('statusText').textContent=notice+auto+' · '+n+' 道 ｜ 已選第 '+(k+1)+' 張'
+}
+function draw(g=ctx){
+let tall=(red()||theme()>1)&&!reference,ht=tall?Math.round(g.canvas.width*4/3):g.canvas.width;if(g.canvas.height!==ht)g.canvas.height=ht
+g.save();g.scale(g.canvas.width/1000,g.canvas.width/1000)
+if(reference){g.drawImage(sample[17],0,0,1000,1000);g.restore();$('statusText').textContent='Gemini 參考圖原稿・點圖返回編輯';return}
+let list=arr.slice(p*size(),p*size()+size()),n=list.length
+if(theme()>1){dining(g,list);g.restore();return}
+if(tall&&n===14){royal(g,list);g.restore();return}
+if(tall){feast(g,list);g.restore();return}
+
+if(arr.slice(p*size(),p*size()+size()).length===14){
+g.scale(1000/1254,1000/1254);g.drawImage(sample[15],0,0,1254,1254)
+const dishes=[[245,182,235,194,.4],[490,156,143,281,-.59],[740,153,260,230,.1],[1065,188,174,322,-.88],[1068,421,260,143,.17],[1099,618,276,223,0],[1024,804,223,135,.28],[1042,1020,281,239,.16],[719,1053,274,197,2.31],[422,1036,285,305,0],[158,1016,261,225,-.22],[174,779,282,166,-.28],[153,580,250,179,.06],[154,375,264,174,.38]]
+spots=dishes.map(([x,y])=>[x/1.254,y/1.254])
+dishes.forEach(([x,y,w,h,rot],j)=>{let a=arr[p*size()+j],angle=rot;boxes[j]=[w/1.254,h/1.254,angle]
+ g.save();g.translate(x,y);g.rotate(angle);serve(g,a,j,w,h,true);g.restore()})
+g.translate(613,590);g.scale(1.24,1.24);wordsOnPlate();return}
+g.drawImage(wood,0,0)
+function dot(r,color){g.beginPath();g.arc(0,0,r,0,pi*2);g.fillStyle=color;g.fill()}
+function shadow(){g.shadowColor='#46210988';g.shadowBlur=12*g.canvas.width/1000;g.shadowOffsetY=8*g.canvas.width/1000}
+spots=[];let R=n<=6?151:n<=8?137:n<=10?119:n<=12?107:96
+for(let j=0;j<n;j++){
+let angle=2*pi*j/n-(n%2?pi/2:pi/2-pi/n),h=Math.cos(angle),v=Math.sin(angle),dist=(485-R)/Math.pow(h**6+v**6,1/6)
+spots.push([500+h*dist,500+v*dist])}
+const layout=[[136,126,127,106,-.28],[375,121,120,107,.42],[611,121,112,110,-.15],[853,128,139,104,.45],[852,324,138,91,-.14],[859,511,129,100,.08],[855,699,135,90,.18],[865,890,124,101,-.14],[623,875,122,115,-.34],[381,877,119,114,.05],[138,884,126,107,.2],[148,691,140,94,-.18],[141,504,133,92,.04],[150,319,139,93,.16]]
+if(n===14)spots=layout.map(v=>v.slice(0,2))
+for(let i=0;i<n;i++)for(let j=0;j<i;j++)R=Math.min(R,Math.hypot(spots[i][0]-spots[j][0],spots[i][1]-spots[j][1])*.485)
+spots.forEach(([X,Y],j)=>{let a=list[j];boxes[j]=[2*R,2*R];g.save();g.translate(X,Y);serve(g,a,j,2*R,2*R);g.restore()})
+let rad=n===14?209:Math.min(257,475-2*R);g.translate(500,500);g.scale(rad/230,rad/230);shadow();dot(230,'#fff6dc');g.shadowColor='transparent';g.clip();let src=sample[15],q=src.width/1254;g.drawImage(src,338*q,318*q,548*q,548*q,-230,-230,460,460)
+let grad=g.createRadialGradient(-12,-12,10,0,0,180);grad.addColorStop(0,'#fffdf5');grad.addColorStop(.9,'#faf1df');grad.addColorStop(1,'#e5d4bc');dot(177,grad)
+wordsOnPlate();function wordsOnPlate(){let [t,l,e,d,m]=fields.map(a=>a.value.trim());g.textAlign='center';g.textBaseline='middle';for(let [str,y,size] of [[t,-51,65],[[l,e].filter(Boolean).join(' · '),16,24],[d,49,22],[m,93,19]]){g.font='bold '+size+'px Georgia,"Songti TC","Noto Serif CJK TC",serif';g.fillStyle=y<0?'#851e1a':'#54291e';g.fillText(str,0,y,y>70?268:298)}g.restore()
+$('statusText').textContent=notice+'第 '+(p+1)+' 頁 · '+n+' 道料理 ｜ 已選第 '+(k+1)+' 張'}}
+C.onclick=e=>{if(touchEdit)return;$("edit").open=true;if(reference){sync();return}let b=C.getBoundingClientRect(),x=(e.clientX-b.left)*1000/b.width,y=(e.clientY-b.top)*1000/b.width;k=size()*p+spots.map(([u,v])=>Math.hypot(x-u,y-v)).reduce((a,b,i,L)=>b<L[a]?i:a,0);sync();$("edit").scrollIntoView({block:"nearest"})}
+for(let id of ['x','y','z'])$(id).oninput=()=>{arr[k][id]=+$(id).value;reference=false;draw()}
+function swap(dir){let b=(k+dir+arr.length)%arr.length;[arr[k],arr[b]]=[arr[b],arr[k]];k=b;p=Math.floor(k/size());sync()}
+$('prev').onclick=()=>swap(-1);$('after').onclick=()=>swap(1);$('turn').onclick=()=>{arr[k].t++;sync()};$('del').onclick=()=>{backup();arr.splice(k,1);k=Math.min(k,arr.length-1);p=Math.floor(k/size());sync()}
+$('next').onclick=()=>{k=size()*++p;sync()};$('back').onclick=()=>{k=size()*--p;sync()};$('styleMode').onchange=sync;$('demo').onclick=reset;$('ref').onclick=()=>{reference=!reference;draw()}
+for(let id of ['one','files'])$(id).onchange=async e=>{let tmp=[],seen=new Set,dup=0,fail=0
+for(let f of Array.from(e.target.files)){try{let key=crypto.subtle?Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer()))).join():null;if(key&&seen.has(key)){dup++;continue}let url=URL.createObjectURL(f),im=await load(url);URL.revokeObjectURL(url);let b=document.createElement('canvas'),s=Math.min(1,1100/Math.max(im.width,im.height));b.width=im.width*s;b.height=im.height*s;b.getContext('2d').drawImage(im,0,0,b.width,b.height);tmp.push(item(b));seen.add(key)}catch{fail++}}
+if(tmp.length){backup();if(id==='one')arr[k]=tmp[0];else{arr=tmp;k=p=0}}if(tmp.length)$('edit').open=true;notice='略過重複 '+dup+' 張，無法讀取 '+fail+' 張。';e.target.value='';sync();scan(tmp)}
+
+let url7,file7
+$('done').onclick=()=>$('out').close()
+$('out').onclose=()=>{URL.revokeObjectURL(url7);file7=null;$('product').removeAttribute('src')}
+async function send7(){try{await navigator.share({files:[file7],title:'拾光宴席'})}catch(e){if(e.name!=='AbortError')$('tips').textContent='無法直接分享，請長按圖片儲存，或下載圖片檔。'}}
+$('send').onclick=send7
+async function export7(share){
+ let b=document.createElement('canvas'),name='MOMENT-'+(p+1)+'.png'
+ $('save').disabled=$('share').disabled=true
+ try{b.width=(red()||theme()>1)?2250:3000;draw(b.getContext('2d'))
+ let blob=await new Promise(ok=>b.toBlob(ok,'image/png'));if(!blob)throw Error()
+ if((!share&&saveDevicePhoto(blob,name,$('statusText')))||await sharePhoto18(blob,name))return
+ url7=URL.createObjectURL(blob);file7=new File([blob],name,{type:'image/png'})
+ $('product').src=$('download').href=url7;$('download').download=name
+ let can=!!navigator.share&&!!navigator.canShare?.({files:[file7]})
+ $('send').hidden=!can
+ $('tips').textContent=(share&&!can?'此環境不支援直接分享。':'')+'長按圖片可選「儲存影像」或「加入照片」。也可下載圖片檔。'
+ $('out').showModal()
+
+ }catch(e){$('statusText').textContent='圖片產生失敗，請用瀏覽器開啟後再試。'}
+ finally{b.width=b.height=1;$('save').disabled=$('share').disabled=false}}
+$('save').onclick=()=>export7(false);$('share').onclick=()=>export7(true)
+const theme=()=>$('series').selectedIndex
+function detect(im){
+ let c=document.createElement('canvas');c.width=c.height=96;let g=c.getContext('2d');g.drawImage(im,0,0,96,96)
+ let d=g.getImageData(0,0,96,96).data,best={score:0,axis:im.width>im.height?1:0,pos:50}
+ for(let axis of [0,1]){
+ let rows=Array.from({length:96},(_,y)=>{
+ let food=0,white=0
+ for(let x=19;x<77;x++){
+ let j=4*(axis?x*96+y:y*96+x),r=d[j],v=d[j+1],b=d[j+2]
+ if(Math.max(r,v,b)-Math.min(r,v,b)<50&&v>132)white++
+ if((v>r*1.05&&v>b*1.25)||(r>b*1.6&&v>b*1.3&&r>110&&r-v>15))food++
+ }
+ return [white/58,food/58]})
+ function mean(y,n,i){return rows.slice(y,y+n).reduce((sum,row)=>sum+row[i],0)/n}
+ for(let y=24;y<73;y++){
+ let w=mean(y-2,5,0),low=mean(y-2,5,1),a=mean(y-19,14,1),b=mean(y+6,14,1)
+ let score=w-low+Math.min(a,b)*.6
+ if(w>.37&&a>.14&&b>.14&&low<.15&&score>best.score)best={score,axis,pos:Math.round(y*100/96)}
+ }}
+ if(best.score>.54){
+ let y0=Math.round(best.pos*.96),peak=.16,center=y0
+ for(let y=Math.max(15,y0-10);y<=Math.min(80,y0+10);y++){
+ let hits=0
+ for(let x=28;x<68;x++){
+ let val=k=>d[4*(best.axis?x*96+k:k*96+x)+1]
+ if(Math.min(val(y-2),val(y+2))>118&&val(y)<Math.min(val(y-2),val(y+2))-32)hits++
+ }
+ if(hits/40>peak){center=y;peak=hits/40}
+ }
+ best.pos=Math.round(center*100/96)
+ }
+ return best
+}
+let chosen,queue=[]
+function parts(){
+ let im=chosen.im,x=$('axis').selectedIndex,v=+$('line').value/100
+ return [0,1].map(i=>{
+ let a=x?im.width:im.height,b=Math.round(v*a),off=i?b:0,len=i?a-b:b
+ let c=document.createElement('canvas');c.width=x?len:im.width;c.height=x?im.height:len
+ c.getContext('2d').drawImage(im,x?-off:0,x?0:-off)
+ return c})
+}
+function preview(){
+ let crops=parts()
+ $('percent').textContent=$('line').value+'%'
+ crops.forEach((v,i)=>{let c=$('part'+i);c.width=v.width;c.height=v.height;c.getContext('2d').drawImage(v,0,0)})
+}
+function ask(a,auto=false){
+ chosen=a;let r=detect(a.im)
+ $('axis').selectedIndex=r.axis;$('line').value=r.pos
+ $('reason').textContent=auto?'可能有兩道菜，請確認分界。':'調整分界，每張保留一道菜。'
+ preview();$('split').showModal()
+}
+function another(){if(queue.length)ask(queue.shift(),true)}
+$('split').onclose=another
+$('axis').onchange=()=>{$('line').value=50;preview()}
+$('line').oninput=preview
+$('leave').onclick=()=>$('split').close()
+$('divide').onclick=()=>ask(arr[k])
+$('accept').onclick=()=>{
+ let n=arr.indexOf(chosen);if(n<0)return
+ backup();let pieces=parts().map(im=>({...item(im),light:JSON.parse(JSON.stringify(light(chosen)))}))
+ arr.splice(n,1,...pieces);k=n;p=Math.floor(k/size());notice='已拆成兩道。';sync();$('split').close()
+}
+function scan(list){queue=list.filter(a=>detect(a.im).score>.54);another()}
+$('dish').oninput=()=>{arr[k].name=$('dish').value;draw()}
+const plateCache=new WeakMap()
+function plated(a){
+ if(a.strokes?.length||$('styleMode').selectedIndex!==1)return photo(a)
+ let old=plateCache.get(a.im)
+ if(old)return MomentLight.adjust(old,light(a))
+ let im=a.im,c=document.createElement('canvas'),s=Math.min(1,1120/Math.max(im.width,im.height)),w=c.width=Math.round(im.width*s),h=c.height=Math.round(im.height*s),g=c.getContext('2d')
+ g.drawImage(im,0,0,w,h)
+ let pixels=g.getImageData(0,0,w,h),d=pixels.data
+ // Estimate the foreground center from chromatic pixels in the central region.
+ let cx=0,cy=0,mass=0
+ function food(x,y){
+ if(x<0||y<0||x>=w||y>=h)return 0
+ let i=((y|0)*w+(x|0))*4,r=d[i],v=d[i+1],b=d[i+2]
+ if(d[i+3]<90)return 0
+ if(b>r+6||b>v+12)return -1.5
+ if(v>r*1.04&&v>b*1.14)return 1
+ if(v>115&&r-b<37&&v-b<27)return -1.45
+ if(v>185&&r-b<48)return -.5
+ return r-b>46||v<108?1:.1
+ }
+ for(let y=.17*h;y<h*.83;y+=5)for(let x=.14*w;x<w*.86;x+=5)if(food(x,y)>.5){cx+=x;cy+=y;mass++}
+ cx=mass?cx/mass:w/2;cy=mass?cy/mass:h/2
+ const R=176,N=360,unit=Math.min(w,h)/244,paths=[],cost=new Float32Array(R)
+ // Trace one continuous contour, favouring the transition to pale or blue porcelain.
+ for(let k=0;k<N+40;k++){
+ let t=k*2*Math.PI/N,dx=Math.cos(t)*unit,dy=Math.sin(t)*unit,row=new Int16Array(R),next=new Float32Array(R),sum=[0]
+ for(let r=0;r<R+23;r++){
+ let x=cx+r*dx,y=cy+r*dy
+ sum.push(sum[r]+(food(x,y)+food(x-dy,y+dx)+food(x+dy,y-dx))/3)
+ }
+ for(let r=48;r<R;r++){
+ let x=cx+r*dx,y=cy+r*dy
+ let inside=(sum[r]-sum[r-18])/18,outside=(sum[r+20]-sum[r])/20
+ let quality=inside-1.15*outside-.00052*(r-100)**2
+ if(y<h*.045||y>h*.965)quality-=2.6
+ if(y<h*.12&&h>w*1.15)quality-=2.1
+ if(y<h*.23&&h>w*1.15&&food(x,y)>0)quality-=1.4
+ for(let u=48;u<r-9;u+=5)if(sum[u+10]-sum[u]<-6){quality-=1.5;break}
+ if(x<0||x>=w||y<0||y>=h)quality-=20
+ if(r>129)quality-=(r-129)*.075;let best=-1e8,b=r
+ for(let j=Math.max(48,r-9);j<=Math.min(R-1,r+9);j++){
+ let v=cost[j]-.028*(j-r)**2
+ if(v>best){best=v;b=j}
+ }
+ next[r]=best+quality;row[r]=b
+ }
+ paths.push(row);cost.set(next)
+ }
+ let r=cost.indexOf(Math.max(...cost.slice(48))),radii=[]
+ for(let k=paths.length-1;k>=40;k--){radii[k%N]=r;r=paths[k][r]}
+ let left=w,top=h,right=0,bottom=0
+ for(let i=0;i<w*h;i++){
+ let x=i%w,y=i/w|0,t=(Math.atan2(y-cy,x-cx)*N/(Math.PI*2)+N)%N,u=t|0
+ let radius=(radii[u]+(t-u)*(radii[(u+1)%N]-radii[u]))*unit
+ let f=Math.min(1,Math.max(0,(radius-Math.hypot(x-cx,y-cy))/(unit*1.8)+.45))
+ d[4*i+3]*=f
+ if(f>.5){left=Math.min(x,left);top=Math.min(y,top);right=Math.max(x,right);bottom=Math.max(y,bottom)}
+ }
+ if(right<=left||bottom<=top)return photo(a)
+ g.putImageData(pixels,0,0)
+ let v=document.createElement('canvas');v.width=right-left+1;v.height=bottom-top+1
+ v.getContext('2d').drawImage(c,-left,-top)
+ plateCache.set(im,v);return MomentLight.adjust(v,light(a))
+}
+const shapes=new WeakMap()
+function fitPlate(v,w,h,turn){
+ let pts=shapes.get(v)
+ if(!pts){
+ pts=[];let W=v.width,H=v.height,data=v.getContext('2d').getImageData(0,0,W,H).data
+ for(let y=0;y<H;y+=3){
+ let lo=0,hi=W-1
+ while(lo<W&&data[(y*W+lo)*4+3]<128)lo++
+ while(hi>lo&&data[(y*W+hi)*4+3]<128)hi--
+ if(lo<W)for(let x of [lo,hi])pts.push([x-W/2,y-H/2])
+ }
+ shapes.set(v,pts)
+ }
+ let m=0
+ for(let [x,y] of pts)m=Math.max(m,turn%2?Math.hypot(y/w,x/h):Math.hypot(x/w,y/h))
+ return .445/(m||1)
+}
+function serve(g,a,j,w,h,fixed=false){
+ let v=plated(a),long=h>w?v.width>v.height*1.16:v.height>v.width*1.16,turn=(a.t+(long?1:0))%4
+ let W=turn%2?v.height:v.width,H=turn%2?v.width:v.height
+ if(!fixed)w=Math.min(w,h*Math.max(1.18,Math.min(1.55,v.width/v.height>1.16?v.width/v.height*1.07:v.height/v.width*1.06)))
+ let unit=g.canvas.width/1000,blue=['#507e79','#49698a','#3c7083','#9a7949','#6a847b','#3d7764'][j%6]
+ g.save()
+ g.shadowColor='#23180999';g.shadowBlur=18*unit;g.shadowOffsetY=13*unit
+ function disk(r,c){g.beginPath();g.ellipse(0,0,w*r/2,h*r/2,0,0,Math.PI*2);g.fillStyle=c;g.fill()}
+ if(!fixed){g.translate(0,5);disk(1,'#968771');g.translate(0,-5);g.shadowColor='transparent'
+ let glaze=g.createLinearGradient(-w*.28,-h*.5,w*.25,h*.5)
+ ;['#ffffff','#e7e5d7','#fcf8e9','#f7f6eb','#c8cbbd'].forEach((c,i)=>glaze.addColorStop(i/4,c))
+ disk(1,'#b49458');disk(.989,glaze);disk(.948,blue);disk(.941,glaze)
+ g.save();g.scale(w/2,h/2);g.fillStyle=blue
+ for(let i=0;i<36;i++){
+ g.rotate(Math.PI/18);g.save();g.translate(.897,0);g.globalAlpha=.76
+ if(j%3===1){g.fillRect(-.05,-.003,.09,.006)}
+ else if(i%3===0){
+ for(let k=0;k<5;k++){g.rotate(Math.PI*.4);g.beginPath();g.ellipse(.023,0,.021,.011,0,0,7);g.fill()}
+ }else{g.beginPath();g.ellipse(0,0,.012,.046,i%3===1?.42:-.42,0,7);g.fill()}
+ g.restore()
+ }
+ g.restore()
+ disk(.84,'#dedccd');disk(.829,'#fdf8ec');disk(.955,'#fff8ef08')}else{g.beginPath();g.ellipse(0,0,w*.5,h*.5,0,0,Math.PI*2)}g.clip()
+ let scale=($('styleMode').selectedIndex===2?Math.max(w/W,h/H):Math.min(.86*w/W,.88*h/H,fitPlate(v,w,h,turn)))*a.z/1.2
+ g.translate(a.x*w*.35,a.y*h*.35);g.rotate(turn*Math.PI/2);g.scale(scale,scale)
+ g.shadowColor='#58321b66';g.shadowBlur=7*unit;g.shadowOffsetY=5*unit
+ g.drawImage(v,-v.width/2,-v.height/2);g.restore()
+}
+let hands=new Map(),anchor,lastTap=null,touchEdit=false
+function home(){Object.assign(arr[k],{z:1.2,x:0,y:0,t:0});sync()}
+$('home').onclick=home
+$('hand').onclick=()=>{
+ touchEdit=!touchEdit;hands.clear();anchor=null
+ C.style.touchAction=touchEdit?'none':'auto'
+ $('hand').textContent=touchEdit?'完成調整':'手勢調整'
+ $('guide').hidden=!touchEdit
+}
+function points(){
+ let [a,b=a]=hands.values()
+ return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}
+}
+function seed(){
+ let a=arr[k];anchor={...points(),x0:a.x,y0:a.y,z:a.z,moved:hands.size>1}
+}
+C.addEventListener('pointerdown',e=>{
+ if(!touchEdit||hands.size>=2)return
+ e.preventDefault();C.setPointerCapture(e.pointerId)
+ hands.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ if(hands.size===1){
+ let r=C.getBoundingClientRect(),x=(e.clientX-r.left)*1000/r.width,y=(e.clientY-r.top)*1000/r.width
+ k=p*size()+spots.map(([u,v])=>Math.hypot(x-u,y-v)).reduce((a,b,i,l)=>b<l[a]?i:a,0)
+ sync()
+ }else lastTap=null
+ seed()
+})
+C.addEventListener('pointermove',e=>{
+ if(!hands.has(e.pointerId))return
+ hands.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ let {x,y,d}=points(),a=arr[k],dx=x-anchor.x,dy=y-anchor.y
+ if(Math.hypot(dx,dy)<3&&!anchor.moved)return
+ anchor.moved=true
+ let unit=C.getBoundingClientRect().width/1000,box=boxes[k-p*size()]
+ let angle=box[2]||0,c=Math.cos(angle),sn=Math.sin(angle);a.x=Math.max(-1,Math.min(1,anchor.x0+(c*dx+sn*dy)/(unit*box[0]*.35)))
+ a.y=Math.max(-1,Math.min(1,anchor.y0+(c*dy-sn*dx)/(unit*box[1]*.35)))
+ if(anchor.d>0)a.z=Math.max(.65,Math.min(2.8,anchor.z*d/anchor.d))
+ for(let id of ['x','y','z'])$(id).value=a[id]
+ draw()
+})
+function lift(e){
+ if(!hands.delete(e.pointerId))return
+ if(hands.size){seed();anchor.moved=true;return}
+ if(!anchor.moved&&e.type==='pointerup'){
+ let time=performance.now()
+ if(lastTap&&lastTap.k===k&&time-lastTap.time<360){home();lastTap=null}
+ else lastTap={k,time}
+ }else lastTap=null
+}
+C.addEventListener('pointerup',lift);C.addEventListener('pointercancel',lift)
+let boxes=[]
+function dining(g,list){
+ const night=theme()===3,ink=night?'#ffdf9e':'#173c32',base=night?'#07182f':'#fcf6db',accent=night?'#d1a55c':'#547b67'
+ let [title,place,event,date,motto]=fields.map(f=>f.value.trim()),n=list.length
+ g.textAlign='center';g.textBaseline='middle'
+ function txt(s,x,y,z,m){g.fillStyle=ink;g.font='bold '+z+'px Georgia,"Songti TC","Noto Serif CJK TC",serif';g.fillText(s,x,y,m)}
+ let bg=g.createLinearGradient(0,0,0,1334);bg.addColorStop(0,night?'#102c4b':'#f8edd5');bg.addColorStop(1,night?'#031323':'#be946d');g.fillStyle=bg;g.fillRect(0,0,1000,1334)
+ if(!night){g.save();g.globalAlpha=.38;g.drawImage(wood,0,200,1000,1140);g.restore()}
+ else for(let i=0;i<18;i++){g.beginPath();g.moveTo(0,1080+i*9);g.bezierCurveTo(450,840+i*6,650,1450-i*6,1000,1180+i*5);g.strokeStyle='#dbb8734d';g.stroke()}
+ if(title==='圍桌饗宴'&&motto==='好菜上桌，幸福滿席')g.drawImage(sample[night?18:17],0,0,1086,248,0,0,1000,228)
+ else{txt(title,500,100,105,860);txt(motto,500,192,37,800)}
+ g.strokeStyle=accent;g.lineWidth=2;g.strokeRect(13,13,974,1307)
+ let rows=Math.ceil(n/(n>10?3:n===1?1:2)),dy=1014/rows,j=0;spots=[]
+ for(let r=0;r<rows;r++){
+ let count=Math.ceil((n-j)/(rows-r)),dx=952/count
+ for(let col=0;col<count;col++){
+ let a=list[j],x=24+dx*(col+.5),y=230+dy*(r+.5)-12,w=Math.min(dx*.97,dy*1.46),h=Math.min(dy*.932,w*.89)
+ spots.push([x,y]);g.save();g.translate(x,y)
+ serve(g,a,j,w,h);boxes[j]=[w,h]
+ if(a.name){g.translate(0,h/2-4);let ww=Math.min(w*.8,50+a.name.length*30);g.beginPath();g.roundRect(-ww/2,-21,ww,42,14);g.fillStyle=base;g.fill();g.strokeStyle=accent;g.stroke();txt(a.name,0,0,27,ww-24)}
+ g.restore();j++
+ }}
+ g.fillStyle=base;g.fillRect(36,1257,928,52);txt([[place,event].filter(Boolean).join(' · '),date].filter(Boolean).join('    '),500,1283,32,890)
+ $('statusText').textContent=notice+n+' 道料理 · 點菜可調整取景與菜名'
+}
+async function start(){sample=[];for(let src of data){if(!src){sample.push(null);continue}$('hint').textContent='正在準備編輯器 · '+(sample.length+1)+' / '+data.length;sample.push(await load(src))}
+wood=document.createElement('canvas');wood.width=wood.height=1000;let g=wood.getContext('2d');g.fillStyle='#dba371';g.fillRect(0,0,1000,1000)
+for(let y=0;y<1000;y++){let v=Math.random()*14;for(let x=0;x<1000;x++){let h=y+6*Math.sin(x/130+y/43)+3*Math.cos(x/80-y/38);g.fillStyle='rgba(102,43,5,'+(.08+.038*Math.sin(h)+.05*Math.sin(h*.35)+.03*Math.sin(h*2.5)+Math.random()*.09+v/260)+')';g.fillRect(x,y,1,1)}}
+
+ arr=['招牌白斬土雞','經典客家小炒','韭菜香炒透抽','金沙鹹蛋苦瓜','乾煸四季豆','破布子炒山蘇'].map((name,i)=>{
+ let v=document.createElement('canvas');v.width=410;v.height=260
+ v.getContext('2d').drawImage(sample[17],i%2?590:90,[280,608,950][i>>1],410,260,0,0,410,260)
+ return {...item(v),name}
+ })
+ notice='示範菜色 · '
+ $('styleMode').selectedIndex=1;sync()}
+function failed(){$('hint').textContent='編輯器未能完成載入。可長按範例圖，或再試一次。'}
+let slow=setTimeout(failed,14000)
+start().then(()=>{$('wait').hidden=true;for(let el of [C,$('tools'),$('panel')])el.hidden=false}).catch(failed).finally(()=>clearTimeout(slow))
+</script></html>
