@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#173d35;font:16px system-ui;--g:#16493c}header{background:#103d33;color:#fff;padding:18px 5%;display:flex;align-items:center;gap:16px}strong{letter-spacing:3px}small{font-size:13px;color:#63736c}header small{margin-left:auto;color:#ffdf95}main{max-width:1020px;display:grid;grid-template-columns:46% 54%;margin:28px auto;padding:0 18px;gap:0}section{padding:24px;background:white;border-radius:0 22px 22px 0}article{background:#e5e7dc;border-radius:22px 0 0 22px;padding:22px;align-self:start;position:sticky;top:10px;text-align:center}canvas{max-height:65vh;max-width:100%;display:block;margin:auto;box-shadow:0 10px 24px #162b2326}h2{font-size:19px;margin:0 0 12px}p{margin:9px 0}hr{border:none;border-top:1px solid #e9e6da;margin:20px 0}button,input,select,.btn{color:inherit;border:1px solid #d5dcd4;border-radius:11px;padding:10px;background:white;font:inherit;min-width:0}button,.btn{cursor:pointer;text-align:center}button:hover,.btn:hover{border-color:var(--g)}.dark{background:var(--g);color:white;border:0;font-weight:600}button:disabled{opacity:.45}.row{display:flex;align-items:center;gap:8px;margin:10px 0}.grow,select{flex:1}input[type=range]{accent-color:#22644f;padding:0;width:100px}#strip{display:flex;overflow:auto;gap:7px;padding:5px 3px}#strip button{position:relative;padding:0;flex:none;border:0;overflow:hidden}#strip img{display:block;width:65px;height:79px;object-fit:cover}#strip span{position:absolute;left:4px;bottom:4px;background:#102b25ce;color:white;font-size:12px;padding:1px 6px;border-radius:7px}#strip .on{outline:3px solid #b77a30;outline-offset:1px}#save{width:100%;padding:14px}#msg{font-size:14px;color:#804923}video{width:100%;max-height:52vh}a{display:block;min-height:48px;line-height:48px;text-align:center;background:#16493c;color:white;border-radius:12px;text-decoration:none}#clock{font:14px monospace}fieldset{border:none;margin:0;padding:0;min-width:0}section,article{min-width:0} @media(max-width:720px){main{display:block;padding:10px;margin:0}article,section{position:static;border-radius:16px;padding:14px}section{margin-top:10px}canvas{max-height:41vh}header{font-size:14px;gap:7px;padding:13px}strong{letter-spacing:1px}.row{gap:6px}button,.btn{padding:9px}#strip img{width:55px;height:66px}}
 #framing{margin:12px 0 0;padding:0;border:none;min-width:0}#framing select{flex:1;min-width:0}#scale{min-width:0;flex:1}#c{touch-action:none;cursor:grab}#framing small{display:block;text-align:left}</style>
-<header><a href="./" style="display:inline;background:none;color:white;min-height:0;line-height:1.3">‹ 拾光首頁</a> ／ 時光影片 <small>V0.4</small></header>
+<header><a href="./" style="display:inline;background:none;color:white;min-height:0;line-height:1.3">‹ 拾光首頁</a> ／ 時光影片 <small>V0.5</small></header>
 <main><article hidden><canvas id=c></canvas><fieldset id=framing><div class=row><strong id=which></strong><select id=fit aria-label="本張構圖"><option value=smart>智慧放大</option><option value=fill selected>全螢幕滿版</option><option value=original>完整原圖</option></select></div><div class=row><input type=range min=100 max=200 value=100 id=scale aria-label="本張縮放"><output id=percent>100%</output><button id=resetFrame>重設本張</button></div><small id=tip></small></fieldset><div class=row><button id=play class=dark>▶ 預覽</button><input type=range id=seek min=0 step=.01 value=0 class=grow aria-label=進度><span id=clock></span></div><button id=restart>從頭播放</button> <small id=spec></small></article>
 <section style="border-radius:20px"><fieldset id=edit disabled>
 <h2>01　挑選照片</h2><div class=row><label class="btn dark grow"><span id=pickText>＋ 匯入照片</span><input hidden type=file id=files multiple accept="image/*"></label><label class=btn>換這張<input hidden id=replace type=file accept="image/*"></label></div>
@@ -13,11 +13,17 @@
 <label><input type=checkbox id=zoom> 直照輕推 4%</label>　<label><input type=checkbox id=pair> 自動雙圖</label>
 <div class=row><select id=mode aria-label=字幕><option>主題文案</option><option>自訂字幕</option><option>無文字</option></select><input class=grow style="width:50%" id=caption maxlength=16 placeholder="輸入這張的字幕" aria-label=每張字幕></div>
 <hr><h2>03　背景音樂</h2>
-<div class=row><select id=song aria-label=配樂><option>依主題推薦</option><option>一桌好時光</option><option>向風出發</option><option>客廳的晚燈</option><option>無配樂</option><option>自選音檔</option></select><input type=range id=vol value=70 aria-label=音量></div><input type=file id=own hidden accept="audio/*" style="width:100%"><small id=track></small><hr>
+<div class=row><select id=song aria-label=配樂><option>依主題推薦</option><option>一桌好時光</option><option>向風出發</option><option>客廳的晚燈</option><option>無配樂</option><option>自選音檔</option><option>從影片擷取聲音</option></select></div>
+<div id=soundPanel>
+<label id=pickSound hidden><span id=promptSound></span><input type=file id=own style="display:block;width:100%;min-width:0"></label>
+<small id=track style="display:block;overflow-wrap:anywhere" role=status></small>
+<div class=row><button id=listen>試聽配樂</button><label>音量 <input type=range id=vol value=70></label></div>
+<label>音樂起點　<output id=stamp>0.0 秒</output><input type=range id=offset min=0 step=.1 value=0 style="width:100%;display:block;margin:14px 0"></label>
+<small>自動淡入 1 秒、淡出 1 秒。片段不足時從所選起點循環。請使用有權使用的音樂。</small></div><hr>
 <button class=dark id=save>製作影片</button></fieldset><div id=progressBox hidden><progress id=meter max=100 style="width:100%"></progress><button id=cancelExport>取消製作</button></div><p role=status id=msg>載入示範中…</p><div id=result></div><small>照片與音樂僅在本機處理。離開前請先儲存影片。</small></section></main>
 <script>
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),sel=id=>$(id).selectedIndex,tracks=['Table.mp3','Journey.mp3','Home.mp3'],examples=[]
-let photos=[],k=0,t=0,W,H,D,playing=false,busy=false,ac,source,gain,rec,raf,link,custom,cache={},demo=true
+let photos=[],k=0,t=0,W,H,D,playing=false,busy=false,ac,source,gain,rec,raf,link,volume,cache={},demo=true
 const words=['一桌好時光 一口鮮脆 雙份滿足 魚香上桌 再添一碗 那道拿手菜 一起分享 留點甜 暖胃也暖心 下次再聚','向風出發 沿途的光 路過小鎮 遠方的山 風景在路上 拐個彎 走走停停 聽風 向晚 帶回一段晴天','回家的路 廚房的香氣 熟悉的笑聲 坐在一起 小小的幸福 飯後散步 慢慢長大 燈亮了 靠近一點 家的溫度'].map(x=>x.split(' '))
 function title(i){return sel('mode')===2?'':sel('mode')===1?(photos[i].text??''):words[sel('theme')][i]}
 function music(){return sel('song')===0?sel('theme'):sel('song')-1}
@@ -124,22 +130,79 @@ function refresh(){
  photos.forEach((p,i)=>{if(p.bg?.width!==W||p.bg.height!==H)p.bg=frame(i)})
  $('strip').replaceChildren(...photos.map((p,i)=>{let b=document.createElement('button');b.className=i===k?'on':'';b.append(p.im);b.insertAdjacentHTML('beforeend','<span>'+(i+1)+'</span>');b.onclick=()=>{stop();k=i;refresh()};return b}))
  syncSelection(k)
- let m=music();$('own').hidden=m!==4;$('track').textContent=(m<3?$('song').options[m+1].text:m===3?'靜音':'請使用有權使用的音樂')+(D>15&&m<3?' · 15 秒試聽曲會循環播放':'')
+ soundUI()
  draw(k*3)
 }
-function stop(){cancelAnimationFrame(raf);playing=false;if(source){source.stop();source=null}if(rec?.state==='recording')rec.stop();$('play').textContent='▶ 預覽';$('seek').disabled=false}
+let listening=false,lastMusic=-1
+const offsets={},names={}
+function soundUI(){
+ const m=music(),video=m===5,buf=cache[m]
+ if(lastMusic!==m){$('own').value='';lastMusic=m}
+ $('soundPanel').hidden=m===3;$('pickSound').hidden=m<4
+ $('promptSound').textContent=video?'選擇有聲影片，只取聲音':'選擇音檔（MP3、M4A 等）'
+ $('own').accept=video?'video/*':'audio/*'
+ $('listen').disabled=m>=4&&!buf
+ $('offset').disabled=m>=4&&!buf
+ $('offset').max=Math.max(0,Math.floor(((buf?.duration??15)-.1)*10)/10)
+ $('offset').value=offsets[m]||0
+ $('stamp').textContent=(+$('offset').value).toFixed(1)+' 秒'
+ $('track').textContent=m<3?$('song').options[m+1].text:buf?names[m]+' · '+buf.duration.toFixed(1)+' 秒':video?'請從照片圖庫選擇有聲影片':'請從檔案選取音樂'
+}
+$('own').onchange=async e=>{
+ const file=e.target.files[0],m=music();if(!file)return
+ e.target.value='';stop();clearResult();lock(true)
+ delete cache[4];delete cache[5];offsets[m]=0
+ $('track').textContent='正在本機讀取聲音…'
+ try{
+  ac??=new AudioContext()
+  const buf=await ac.decodeAudioData(await file.arrayBuffer())
+  if(!buf.duration)throw Error()
+  cache[m]=buf;names[m]=file.name;soundUI()
+ }catch{soundUI();$('track').textContent=m===5?'影片無音軌或瀏覽器無法讀取，請換有聲影片或改選 MP3。':'音檔無法讀取，請換 MP3。'}
+ finally{lock(false)}
+}
+$('offset').oninput=e=>{stop();clearResult();offsets[music()]=+e.target.value;$('stamp').textContent=(+e.target.value).toFixed(1)+' 秒'}
+async function prepareSound(m){
+ if(m>=4&&!cache[m])throw Error(m===5?'請先選擇有聲影片':'請先選擇音檔')
+ const buf=cache[m]??=await ac.decodeAudioData(await (await fetch(tracks[m])).arrayBuffer())
+ soundUI()
+ source=ac.createBufferSource();source.buffer=buf;source.loop=true
+ source.loopStart=+$('offset').value;source.loopEnd=buf.duration
+ volume=ac.createGain();volume.gain.value=$('vol').value/100
+ gain=ac.createGain();source.connect(volume);volume.connect(gain);gain.connect(ac.destination)
+}
+function startSound(base,start,length){
+ const end=base+length-start,a=gain.gain
+ a.setValueAtTime(Math.min(1,start,length-start),base)
+ if(start<1)a.linearRampToValueAtTime(1,base+1-start)
+ if(start<length-1)a.setValueAtTime(1,end-1)
+ a.linearRampToValueAtTime(0,end)
+ source.start(base,source.loopStart+start%(source.buffer.duration-source.loopStart))
+ source.stop(end)
+}
+$('listen').onclick=async()=>{
+ if(busy)return
+ const was=listening;stop();if(was)return
+ lock(true)
+ try{
+  ac??=new AudioContext();await ac.resume();await prepareSound(music())
+  listening=true;$('listen').textContent='停止試聽'
+  const current=source
+  current.onended=()=>{if(source===current){source=null;listening=false;$('listen').textContent='試聽配樂'}}
+  startSound(ac.currentTime,0,D)
+ }catch(e){stop();$('track').textContent=e.message}finally{lock(false)}
+}
+function stop(){listening=false;$('listen').textContent="試聽配樂";cancelAnimationFrame(raf);playing=false;if(source){source.stop();source=null}if(rec?.state==='recording')rec.stop();$('play').textContent='▶ 預覽';$('seek').disabled=false}
 function lock(b){if(!b)$('progressBox').hidden=true;busy=b;$('framing').disabled=b;$('restart').disabled=b;$('edit').disabled=b;$('play').disabled=b;$('seek').disabled=b}
 async function run(exporting){
- if(busy)return;if(playing){stop();return}
+ if(busy)return;if(listening)stop();if(playing){stop();return}
  let cancelled=false,origin=t
  lock(true);$('msg').textContent=exporting?'正在準備影片…':'';let start=exporting||t>=D?0:t
  try{
  ac??=new AudioContext();await ac.resume()
  let m=music(),dest=ac.createMediaStreamDestination()
  if(m!==3){
- if(m===4&&!custom)throw Error('請先選擇音檔')
- let buf=cache[m]??=await ac.decodeAudioData(m===4?await custom.arrayBuffer():await (await fetch(tracks[m])).arrayBuffer())
- source=ac.createBufferSource();source.buffer=buf;source.loop=true;gain=ac.createGain();source.connect(gain);gain.connect(ac.destination);if(exporting)gain.connect(dest)}
+ await prepareSound(m);if(exporting)gain.connect(dest)}
  draw(start)
  if(exporting){
  if(!window.MediaRecorder||!c.captureStream)throw Error('此瀏覽器只能預覽，請改用新版瀏覽器')
@@ -165,7 +228,7 @@ async function run(exporting){
  }}
  else{lock(false);$('play').textContent='暫停'}
  let base=ac.currentTime;playing=true
- if(source){gain.gain.value=$('vol').value/100;gain.gain.setValueAtTime(gain.gain.value,base+Math.max(0,D-start-1));gain.gain.linearRampToValueAtTime(0,base+D-start);source.start(0,start%source.buffer.duration)}
+ if(source)startSound(base,start,D)
  function tick(){draw(start+ac.currentTime-base);if(exporting){
   const pct=Math.floor(100*t/D)
   $('meter').value=pct
@@ -179,9 +242,9 @@ $('restart').onclick=()=>{stop();draw(0);run(false)}
 $('play').onclick=()=>run(false);$('save').onclick=()=>{stop();clearResult();run(true)}
 $('seek').oninput=e=>{stop();draw(+e.target.value)}
 document.onvisibilitychange=()=>{if(document.hidden&&playing)stop()}
-for(let id of ['theme','ratio','mode','song','zoom','pair','own'])$(id).onchange=()=>{stop();clearResult();if(id==='own'){custom=$('own').files[0];delete cache[4]}if(id==='mode'&&sel(id)===1)photos.forEach((p,i)=>{if(p.text==null)p.text=words[sel('theme')][i]});refresh()}
+for(let id of ['theme','ratio','mode','song','zoom','pair'])$(id).onchange=()=>{stop();clearResult();if(id==='mode'&&sel(id)===1)photos.forEach((p,i)=>{if(p.text==null)p.text=words[sel('theme')][i]});refresh()}
 $('caption').oninput=e=>{stop();clearResult();if(sel('mode')===0)photos.forEach((p,i)=>p.text??=title(i));$('mode').selectedIndex=1;photos[k].text=e.target.value;draw(k*3)}
-$('vol').oninput=e=>{clearResult();if(playing&&source){gain.gain.cancelScheduledValues(ac.currentTime);gain.gain.value=e.target.value/100;gain.gain.setValueAtTime(gain.gain.value,ac.currentTime+Math.max(0,D-t-1));gain.gain.linearRampToValueAtTime(0,ac.currentTime+D-t)}}
+$('vol').oninput=e=>{clearResult();if(source)volume.gain.value=e.target.value/100}
 for(let id of ['prev','next','del'])$(id).onclick=()=>{stop();clearResult();if(id==='del'){removed.push({index:k,photo:photos.splice(k,1)[0]});if(removed.length>7)removed.shift();k=Math.min(k,photos.length-1)}else{let j=k+(id==='prev'?-1:1);[photos[j],photos[k]]=[photos[k],photos[j]];k=j}refresh()}
 for(let id of ['files','replace','fresh'])$(id).onchange=async e=>{
  let fs=[...e.target.files];e.target.value='';if(!fs.length)return
