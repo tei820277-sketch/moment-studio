@@ -1,16 +1,16 @@
 <!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>拾光 MOMENT ｜ 時光影片</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#173d35;font:16px system-ui;--g:#16493c}header{background:#103d33;color:#fff;padding:18px 5%;display:flex;align-items:center;gap:16px}strong{letter-spacing:3px}small{font-size:13px;color:#63736c}header small{margin-left:auto;color:#ffdf95}main{max-width:1020px;display:grid;grid-template-columns:46% 54%;margin:28px auto;padding:0 18px;gap:0}section{padding:24px;background:white;border-radius:0 22px 22px 0}article{background:#e5e7dc;border-radius:22px 0 0 22px;padding:22px;align-self:start;position:sticky;top:10px;text-align:center}canvas{max-height:65vh;max-width:100%;display:block;margin:auto;box-shadow:0 10px 24px #162b2326}h2{font-size:19px;margin:0 0 12px}p{margin:9px 0}hr{border:none;border-top:1px solid #e9e6da;margin:20px 0}button,input,select,.btn{color:inherit;border:1px solid #d5dcd4;border-radius:11px;padding:10px;background:white;font:inherit;min-width:0}button,.btn{cursor:pointer;text-align:center}button:hover,.btn:hover{border-color:var(--g)}.dark{background:var(--g);color:white;border:0;font-weight:600}button:disabled{opacity:.45}.row{display:flex;align-items:center;gap:8px;margin:10px 0}.grow,select{flex:1}input[type=range]{accent-color:#22644f;padding:0;width:100px}#strip{display:flex;overflow:auto;gap:7px;padding:5px 3px}#strip button{position:relative;padding:0;flex:none;border:0;overflow:hidden}#strip img{display:block;width:65px;height:79px;object-fit:cover}#strip span{position:absolute;left:4px;bottom:4px;background:#102b25ce;color:white;font-size:12px;padding:1px 6px;border-radius:7px}#strip .on{outline:3px solid #b77a30;outline-offset:1px}#save{width:100%;padding:14px}#msg{font-size:14px;color:#804923}video{width:100%;max-height:52vh}a{display:block;min-height:48px;line-height:48px;text-align:center;background:#16493c;color:white;border-radius:12px;text-decoration:none}#clock{font:14px monospace}fieldset{border:none;margin:0;padding:0;min-width:0}section,article{min-width:0} @media(max-width:720px){main{display:block;padding:10px;margin:0}article,section{position:static;border-radius:16px;padding:14px}section{margin-top:10px}canvas{max-height:41vh}header{font-size:14px;gap:7px;padding:13px}strong{letter-spacing:1px}.row{gap:6px}button,.btn{padding:9px}#strip img{width:55px;height:66px}}
-</style>
-<header><a href="./" style="display:inline;background:none;color:white;min-height:0;line-height:1.3">‹ 拾光首頁</a> ／ 時光影片 <small>V0.2</small></header>
-<main><article hidden><canvas id=c></canvas><div class=row><button id=play class=dark>▶ 預覽</button><input type=range id=seek min=0 step=.01 value=0 class=grow aria-label=進度><span id=clock></span></div><button id=restart>從頭播放</button> <small id=spec></small></article>
+#framing{margin:12px 0 0;padding:0;border:none;min-width:0}#framing select{flex:1;min-width:0}#scale{min-width:0;flex:1}#c{touch-action:none;cursor:grab}#framing small{display:block;text-align:left}</style>
+<header><a href="./" style="display:inline;background:none;color:white;min-height:0;line-height:1.3">‹ 拾光首頁</a> ／ 時光影片 <small>V0.3</small></header>
+<main><article hidden><canvas id=c></canvas><fieldset id=framing><div class=row><strong id=which></strong><select id=fit aria-label="本張構圖"><option value=smart>智慧放大</option><option value=fill>全螢幕滿版</option><option value=original>完整原圖</option></select></div><div class=row><input type=range min=100 max=200 value=100 id=scale aria-label="本張縮放"><output id=percent>100%</output><button id=resetFrame>重設本張</button></div><small id=tip></small></fieldset><div class=row><button id=play class=dark>▶ 預覽</button><input type=range id=seek min=0 step=.01 value=0 class=grow aria-label=進度><span id=clock></span></div><button id=restart>從頭播放</button> <small id=spec></small></article>
 <section style="border-radius:20px"><fieldset id=edit disabled>
 <h2>01　挑選照片</h2><div class=row><label class="btn dark grow"><span id=pickText>＋ 匯入照片</span><input hidden type=file id=files multiple accept="image/*"></label><label class=btn>換這張<input hidden id=replace type=file accept="image/*"></label></div>
 <small id=remain role=status></small><small id=hint>一次匯入 3–10 張，每張 3 秒</small>
 <label id=newLabel hidden style="margin:8px 0;text-decoration:underline;cursor:pointer">重新選取整批照片<input hidden type=file multiple accept="image/*" id=fresh></label><div id=strip></div><div class=row><button id=prev>← 前移</button><button id=next>後移 →</button><button id=del>移除</button><small id=idx></small></div>
 <div><button id=undo hidden>復原移除</button></div><hr><h2>02　構圖與字幕</h2>
 <div class=row><select id=ratio aria-label=影片比例><option value=a>自動比例</option><option value=p selected>直式 9:16</option><option value=l>橫式 16:9</option><option value=s>方形 1:1</option></select><select id=theme aria-label=主題><option>美食聚餐</option><option>旅遊風景</option><option>家庭回憶</option></select></div>
-<label><input type=checkbox checked id=zoom> 直照輕推 4%</label>　<label><input type=checkbox checked id=pair> 自動雙圖</label>
+<label><input type=checkbox id=zoom> 直照輕推 4%</label>　<label><input type=checkbox id=pair> 自動雙圖</label>
 <div class=row><select id=mode aria-label=字幕><option>主題文案</option><option>自訂字幕</option><option>無文字</option></select><input class=grow style="width:50%" id=caption maxlength=16 placeholder="輸入這張的字幕" aria-label=每張字幕></div>
 <hr><h2>03　背景音樂</h2>
 <div class=row><select id=song aria-label=配樂><option>依主題推薦</option><option>一桌好時光</option><option>向風出發</option><option>客廳的晚燈</option><option>無配樂</option><option>自選音檔</option></select><input type=range id=vol value=70 aria-label=音量></div><input type=file id=own hidden accept="audio/*" style="width:100%"><small id=track></small><hr>
@@ -27,27 +27,66 @@ function frame(i){
  let b=document.createElement('canvas');b.width=W;b.height=H;let x=b.getContext('2d'),s=Math.max(W/im.naturalWidth,H/im.naturalHeight)*1.2
  x.filter='blur(32px)';x.drawImage(im,(W-im.naturalWidth*s)/2,(H-im.naturalHeight*s)/2,im.naturalWidth*s,im.naturalHeight*s);x.filter='none';x.fillStyle='#120f08a8';x.fillRect(0,0,W,H);return b
 }
-function scene(i,u){
- let p=photos[i],im=p.im,wide=W>H,opp=j=>wide?j.naturalWidth<j.naturalHeight:j.naturalWidth>j.naturalHeight
- let dual=$('pair').checked&&W!==H&&i>0&&opp(im)&&opp(photos[i-1].im)
- let label=title(i),pad=sel('mode')===2?12:Math.round(H*.085),bot=label?H*.13:pad
- g.drawImage(p.bg,0,0)
- function pic(a,x,y,w,h,z){
- let s=Math.min(w/a.naturalWidth,h/a.naturalHeight),sw=a.naturalWidth*s,sh=a.naturalHeight*s;x+=(w-sw)/2;y+=(h-sh)/2
- g.fillStyle='#fff6dc';g.fillRect(x-3,y-3,sw+6,sh+6)
- g.drawImage(a,a.naturalWidth*(1-1/z)/2,a.naturalHeight*(1-1/z)/2,a.naturalWidth/z,a.naturalHeight/z,x,y,sw,sh)}
- let h=H-pad-bot
- if(dual){let w=wide?(W-48)/2:W-24,b=wide?h:(h-22)/2;pic(photos[i-1].im,12,pad,w,b,1);pic(im,wide?W/2+12:12,wide?pad:pad+b+22,w,b,1)}
- else pic(im,12,pad,W-24,h,$('zoom').checked&&im.naturalHeight>im.naturalWidth?1+.02*(1-Math.cos(Math.PI*u)):1)
- g.textAlign='center';g.textBaseline='middle';if(sel('mode')!==2){g.fillStyle='#ffe3aa';g.font='22px Georgia';g.fillText('M O M E N T    /    '+String(i+1).padStart(2,'0'),W/2,pad/2)}
- g.fillStyle='#fffbf2';g.font=(wide?37:49)+'px "Songti TC",serif';g.fillText(label,W/2,H-bot/2,W-54)
+function layout(i,u=0){
+ const wide=W>H,opp=p=>wide?p.im.naturalWidth<p.im.naturalHeight:p.im.naturalWidth>p.im.naturalHeight
+ const dual=$('pair').checked&&W!==H&&i>0&&opp(photos[i])&&opp(photos[i-1])&&photos[i].fit!=='fill'&&photos[i-1].fit!=='fill'
+ const w=dual&&wide?W/2:W,h=dual&&!wide?H/2:H
+ return (dual?[i-1,i]:[i]).map(j=>{
+  const p=photos[j],a=p.im,x=j===i?W-w:0,y=j===i?H-h:0
+  const motion=!dual&&$('zoom').checked&&a.naturalHeight>a.naturalWidth&&p.fit!=='original'?1+.02*(1-Math.cos(Math.PI*u)):1
+  const base=(p.fit==='fill'?Math.max:Math.min)(w/a.naturalWidth,h/a.naturalHeight)
+  const z=base*(p.fit==='original'?.86:1)*((p.scale||100)/100)*motion
+  const sw=a.naturalWidth*z,sh=a.naturalHeight*z
+  return {p,a,x,y,w,h,sw,sh,dx:Math.max(0,(sw-w)/2),dy:Math.max(0,(sh-h)/2)}
+ })
 }
+function scene(i,u){
+ g.drawImage(photos[i].bg,0,0)
+ for(const {p,a,x,y,w,h,sw,sh,dx,dy} of layout(i,u)){
+  g.save();g.beginPath();g.rect(x,y,w,h);g.clip()
+  g.drawImage(a,x+(w-sw)/2+(p.panX||0)*dx,y+(h-sh)/2+(p.panY||0)*dy,sw,sh);g.restore()
+ }
+ const label=title(i)
+ if(label){
+  const size=W>H?38:46,fade=g.createLinearGradient(0,H-size*3,0,H)
+  fade.addColorStop(0,'transparent');fade.addColorStop(1,'rgba(0,0,0,.78)')
+  g.fillStyle=fade;g.fillRect(0,H-size*3,W,size*3)
+  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.font=size+'px "Songti TC",serif';g.fillText(label,W/2,H-size*1.13,W-54)
+ }
+}
+function showFrame(){
+ const p=photos[k],box=layout(k).at(-1)
+ $('which').textContent='第 '+(k+1)+' 張';$('fit').value=p.fit||'smart'
+ $('scale').value=p.scale||100;$('percent').textContent=$('scale').value+'%'
+ $('tip').textContent=box.dx||box.dy?'拖曳預覽調整本張位置，請留意人物邊緣。':'完整顯示照片，放大超出畫面後可拖曳。'
+}
+function adjust(changes){
+ if(busy||!photos.length)return
+ stop();clearResult();Object.assign(photos[k],changes);showFrame();draw(k*3)
+}
+$('fit').onchange=e=>adjust({fit:e.target.value,scale:100,panX:0,panY:0})
+$('scale').oninput=e=>adjust({scale:+e.target.value})
+$('resetFrame').onclick=()=>adjust({fit:'smart',scale:100,panX:0,panY:0})
+let drag
+c.onpointerdown=e=>{
+ if(busy||!e.isPrimary||!photos.length)return
+ const r=c.getBoundingClientRect(),box=layout(k).at(-1)
+ if((e.clientX-r.left)*W/r.width<box.x||(e.clientY-r.top)*H/r.height<box.y||!(box.dx||box.dy))return
+ stop();draw(k*3);c.setPointerCapture(e.pointerId)
+ drag={id:e.pointerId,k,x:e.clientX,y:e.clientY,r,box,px:box.p.panX||0,py:box.p.panY||0}
+}
+c.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId||drag.k!==k||playing||busy)return
+ const {r,box,px,py,x,y}=drag,limit=v=>Math.max(-1,Math.min(1,v))
+ adjust({panX:box.dx?limit(px+(e.clientX-x)*W/r.width/box.dx):0,panY:box.dy?limit(py+(e.clientY-y)*H/r.height/box.dy):0})
+}
+c.onlostpointercapture=()=>drag=null
 function clearResult(){
  if(link){URL.revokeObjectURL(link);link=null}
  $('result').replaceChildren();$('msg').textContent=''
 }
 function syncSelection(i){
- k=i
+ k=i;showFrame()
  Array.from($('strip').children).forEach((el,j)=>el.classList.toggle('on',j===k))
  $('strip').scrollLeft=Math.max(0,k*67-140);$('idx').textContent='第 '+(k+1)+' 張';$('prev').disabled=!k;$('next').disabled=k===photos.length-1;$('del').disabled=photos.length<=3
  $('caption').value=title(k);$('caption').disabled=sel('mode')===2
@@ -89,7 +128,7 @@ function refresh(){
  draw(k*3)
 }
 function stop(){cancelAnimationFrame(raf);playing=false;if(source){source.stop();source=null}if(rec?.state==='recording')rec.stop();$('play').textContent='▶ 預覽';$('seek').disabled=false}
-function lock(b){if(!b)$('progressBox').hidden=true;busy=b;$('restart').disabled=b;$('edit').disabled=b;$('play').disabled=b;$('seek').disabled=b}
+function lock(b){if(!b)$('progressBox').hidden=true;busy=b;$('framing').disabled=b;$('restart').disabled=b;$('edit').disabled=b;$('play').disabled=b;$('seek').disabled=b}
 async function run(exporting){
  if(busy)return;if(playing){stop();return}
  let cancelled=false,origin=t
