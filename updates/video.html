@@ -4,17 +4,22 @@
 #framing{margin:12px 0 0;padding:0;border:none;min-width:0}#framing select{flex:1;min-width:0}#scale{min-width:0;flex:1}#c{touch-action:none;cursor:grab}#framing small{display:block;text-align:left}.axis input{flex:1;min-width:0;height:32px}.axis output{width:5em;text-align:right;font-variant-numeric:tabular-nums}#framing .axis{margin:2px 0}#tip{margin-top:6px}#captions label{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:14px}
 #captions img{width:42px;height:46px;object-fit:cover;border-radius:6px}
 #captions input{min-width:0;width:0;flex:1;font-size:16px}
-#captions .current img{outline:2px solid #b97e31}</style>
-<header><a href="./" style="display:inline;background:none;color:white;min-height:0;line-height:1.3">‹ 拾光首頁</a> ／ 時光影片 <small>V0.7</small></header>
+#captions .current img{outline:2px solid #b97e31}#newLabel:not([hidden]){display:block;font-weight:600}#presetTools button{font-size:14px}#batch select{width:100%;margin-top:10px}#presetName{min-width:0;flex:1;width:0}#groupName{min-width:0}#captions .ops{display:flex;justify-content:flex-end;gap:8px}#captions .ops button{padding:5px 12px;font-size:14px;min-height:36px}#captions [aria-pressed=true]{background:#16493c;color:white}#captions>div{border-bottom:1px solid #deded2;padding-bottom:6px}</style>
+<header><a href="./" style="display:inline;background:none;color:white;min-height:0;line-height:1.3">‹ 拾光首頁</a> ／ 時光影片 <small>V0.8</small></header>
 <main><article hidden><canvas id=c></canvas><fieldset id=framing><div class=row><strong id=which></strong><select id=fit aria-label="本張構圖"><option value=smart>智慧放大</option><option value=fill selected>全螢幕滿版</option><option value=original>完整原圖</option></select></div><div class="row axis"><label for=scale>縮放</label><input type=range id=scale min=25 max=400 value=100><output id=percent for=scale></output></div><div class="row axis"><label for=panX>水平</label><input type=range id=panX min=-200 max=200 value=0><output id=outX for=panX></output></div><div class="row axis"><label for=panY>垂直</label><input type=range id=panY min=-200 max=200 value=0><output id=outY for=panY></output></div><button id=resetFrame>重設本張</button><small id=tip></small></fieldset><div class=row><button id=play class=dark>▶ 預覽</button><input type=range id=seek min=0 step=.01 value=0 class=grow aria-label=進度><span id=clock></span></div><button id=restart>從頭播放</button> <small id=spec></small></article>
 <section style="border-radius:20px"><fieldset id=edit disabled>
 <h2>01　挑選照片</h2><div class=row><label class="btn dark grow"><span id=pickText>＋ 匯入照片</span><input hidden type=file id=files multiple accept="image/*"></label><label class=btn>換這張<input hidden id=replace type=file accept="image/*"></label></div>
 <small id=remain role=status></small><small id=hint>一次匯入 3–10 張，每張 3 秒</small>
-<label id=newLabel hidden style="margin:8px 0;text-decoration:underline;cursor:pointer">重新選取整批照片<input hidden type=file multiple accept="image/*" id=fresh></label><div id=strip></div><div class=row><button id=prev>← 前移</button><button id=next>後移 →</button><button id=del>移除</button><small id=idx></small></div>
+<div id=batch hidden><select id=batchMode aria-label="下一支影片設定"><option>保留原設定</option><option>全部重新開始</option></select><label id=newLabel hidden class=btn style="margin:10px 0;width:100%;cursor:pointer">換整批照片 · 做下一支<input hidden type=file multiple accept="image/*" id=fresh></label></div><div id=strip></div><div class=row><button id=prev>← 前移</button><button id=next>後移 →</button><button id=del>移除</button><small id=idx></small></div>
 <div><button id=undo hidden>復原移除</button></div><hr><h2>02　構圖與字幕</h2>
-<div class=row><select id=ratio aria-label=影片比例><option value=a>自動比例</option><option value=p selected>直式 9:16</option><option value=l>橫式 16:9</option><option value=s>方形 1:1</option></select><select id=theme aria-label=主題><option>美食聚餐</option><option>旅遊風景</option><option>家庭回憶</option></select></div>
+<div class=row><select id=ratio aria-label=影片比例><option value=a>自動比例</option><option value=p selected>直式 9:16</option><option value=l>橫式 16:9</option><option value=s>方形 1:1</option></select><select id=theme aria-label=主題><option>美食聚餐</option><option>旅遊風景</option><option>家庭回憶</option><option>萌寵日常</option><option>朋友相聚</option><option>甜蜜時光</option><option>孩子成長</option><option>日常生活</option></select></div>
 <label><input type=checkbox id=zoom> 直照輕推 4%</label>　<label><input type=checkbox id=pair> 自動雙圖</label>
-<div class=row><select id=mode aria-label=字幕><option>主題文案</option><option>自訂字幕</option><option>無文字</option></select></div><div id=captionPanel hidden><small>每格最多 16 字。只填一格時，字幕只顯示在第一張。填兩格以上時，依照片編號顯示。</small><div id=captions></div></div>
+<div class=row><select id=mode aria-label=字幕><option>主題文案</option><option>自訂字幕</option><option>無文字</option></select></div><div id=captionPanel hidden>
+<div id=themeTools hidden><div class=row><select id=groupName aria-label="文案組別"></select><button id=cycle>換一組文案</button></div>
+<small>每格最多 16 字。修改只套用於這支影片，鎖定後，同主題換組會保留該句。還原單句會解除鎖定。</small></div><small id=customHelp>每格最多 16 字。只填一格時，字幕只顯示在第一張。填兩格以上時，依照片編號顯示。</small><div id=captions></div><div id=presetTools hidden>
+<div class=row><input id=presetName maxlength=16 placeholder="輸入預設名稱" aria-label="預設名稱"><button id=keep>另存預設</button></div>
+<div id=manage hidden><button id=update>更新此預設</button> <button id=restore>刪除此預設</button></div>
+<small style="display:block;margin-top:8px" id=note role=status></small></div></div>
 <hr><h2>03　背景音樂</h2>
 <div class=row><select id=song aria-label=配樂><option>依主題推薦</option><option>一桌好時光</option><option>向風出發</option><option>客廳的晚燈</option><option>無配樂</option><option>自選音檔</option><option>從影片擷取聲音</option></select></div>
 <div id=soundPanel>
@@ -28,17 +33,70 @@
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),sel=id=>$(id).selectedIndex,tracks=['Table.mp3','Journey.mp3','Home.mp3'],examples=[]
 let photos=[],k=0,t=0,W,H,D,playing=false,busy=false,ac,source,gain,rec,raf,link,volume,cache={},demo=true
 const words=['一桌好時光 一口鮮脆 雙份滿足 魚香上桌 再添一碗 那道拿手菜 一起分享 留點甜 暖胃也暖心 下次再聚','向風出發 沿途的光 路過小鎮 遠方的山 風景在路上 拐個彎 走走停停 聽風 向晚 帶回一段晴天','回家的路 廚房的香氣 熟悉的笑聲 坐在一起 小小的幸福 飯後散步 慢慢長大 燈亮了 靠近一點 家的溫度'].map(x=>x.split(' '))
+const sets=[
+ [...words,...[
+ '今天也要慵懶一下 巡視我的地盤 你在看我嗎？ 本喵有話要說 有你陪伴的日子 尾巴先打個招呼 紙箱借我一下 窗邊有新消息 你坐這裡就好 一起睡到自然醒',
+ '好久不見 老位子見 笑聲先到了 你還是老樣子 那年我們也是這樣 聊到忘了時間 合照再來一張 別急著散場 到家說一聲 下次換我約',
+ '想和你走走 你挑的那條路 偷看你一眼 牽手就不怕迷路 兩個人的風景 把這刻留下 慢慢走就好 你笑了 我也笑了 明天也一起吧',
+ '又長高一點 第一次自己來 小手忙個不停 這是什麼呀？ 再試一次 我做到了！ 跑來給我看 抱一下再出發 今天學會的事 陪你慢慢長大',
+ '早安，今天 打開窗 一點小事 走熟悉的路 忙裡偷閒 下午的光剛好 繞一點遠路 天色漸暗 回到家 好好休息'
+ ].map(v=>v.split(' '))],
+ [
+ '今天吃什麼？ 先分你一口 熱騰騰上桌 筷子停不下來 這道我喜歡 再來一點 留個位置給甜點 吃飽再聊聊 這餐記住了 下回還來',
+ '地圖上的一個點 終於到了 轉角有驚喜 換個角度看 走進風景裡 走累就歇歇 在這裡多待一會 收起相機 回程的路 想再來一次',
+ '今天都在家 誰先到的？ 好久沒這麼熱鬧 往中間靠一點 這張留著 你說我聽 再坐一會兒 老故事又講了一遍 捨不得說晚安 下回早點回來',
+ '再睡五分鐘 誰在叫我？ 讓我想一想 有零食嗎？ 我就知道 靠近一點點 今天聽你的 才怪 摸摸頭就好 明天繼續陪你',
+ '終於約成了 一見面就笑 誰說只聊一下？ 這段我記得 要不要再拍一次 這次別眨眼 聊不完的近況 再走一段 有空常聚 說好了喔',
+ '今天約會 看見你的那刻 喜歡你這樣笑 風也剛剛好 肩並著肩 分你一半 平凡的小事 我們的默契 謝謝你在身邊 下一站也有你',
+ '小小探險家 出發囉 這邊也要看 讓我自己試 等等我 快看這裡 笑得好開心 玩累了嗎？ 今天辛苦了 晚安小寶貝',
+ '記下這一天 先不看時間 沿途的小發現 停下來看看 給自己放個假 有點喜歡這裡 平常沒注意到 慢慢回家 今天也過得不錯 明天見'
+ ].map(v=>v.split(' '))
+]
+const groups={},saved={}
+const storageKey=j=>'moment.presets.'+j
+for(let j=0;j<8;j++){
+ saved[j]=[null,null,null]
+ try{
+  const state=JSON.parse(localStorage.getItem(storageKey(j)))
+  if(state?.slots?.length===3&&state.slots.every(v=>v===null||(typeof v.name==='string'&&Array.isArray(v.lines)&&v.lines.length===10&&v.lines.every(l=>typeof l==='string'&&l.length<=16)))){
+   saved[j]=state.slots
+   if(saved[j][state.active])groups[j]=state.active+2
+  }
+ }catch{}
+}
+function group(){return groups[sel('theme')]??0}
+function key(){return sel('theme')+'-'+group()}
+function defaults(){
+ const j=sel('theme')
+ return group()<2?sets[group()][j]:saved[j][group()-2].lines
+}
+function slot(i){return i===photos.length-1?9:i}
+function themeLines(){
+ const j=sel('theme'),base=defaults(),lines=photos.map(p=>p.locks?.[j]??p.edits?.[key()])
+ const used=new Set(lines.filter(Boolean))
+ // Reserve each available positional line first; use displaced lines for remaining gaps.
+ lines.forEach((v,i)=>{
+  const text=base[slot(i)]
+  if(v==null&&!used.has(text)){lines[i]=text;if(text)used.add(text)}
+ })
+ return lines.map(v=>{
+  if(v!=null)return v
+  const alt=base.find(t=>t&&!used.has(t))??''
+  used.add(alt);return alt
+ })
+}
+function themeLine(i){return themeLines()[i]}
 function singleCaption(){
  const filled=photos.filter(p=>p.text?.trim())
  return filled.length===1?filled[0].text.trim():''
 }
 function title(i){
  if(sel('mode')===2)return ''
- if(sel('mode')===0)return words[sel('theme')][i]
+ if(sel('mode')===0)return themeLine(i)
  const only=singleCaption()
  return only?(i===0?only:''):(photos[i].text?.trim()||'')
 }
-function music(){return sel('song')===0?sel('theme'):sel('song')-1}
+function music(){return sel('song')===0?[0,1,2,2,0,2,2,1][sel('theme')]:sel('song')-1}
 function img(src){let im=new Image;im.src=src;return im.decode().then(()=>({im,text:null}))}
 function frame(i){
  let p=photos[i],im=p.im,r=im.naturalWidth/im.naturalHeight
@@ -143,7 +201,7 @@ function capacity(){
  $('pickText').textContent=left?'＋ 增加照片':'已滿 10 張'
  $('files').disabled=!left
  $('remain').textContent=left?'還可增加 '+left+' 張。':'已達上限，請先移除照片。'
- $('newLabel').hidden=false
+ $('batch').hidden=$('newLabel').hidden=false
 }
 function refresh(){
  capacity()
@@ -266,19 +324,84 @@ $('play').onclick=()=>run(false);$('save').onclick=()=>{stop();clearResult();run
 $('seek').oninput=e=>{stop();draw(+e.target.value)}
 document.onvisibilitychange=()=>{if(document.hidden&&playing)stop()}
 for(let id of ['theme','ratio','mode','song','zoom','pair'])$(id).onchange=()=>{stop();clearResult();refresh()}
+function chooseGroup(n){
+ stop();clearResult();groups[sel('theme')]=n;refresh()
+}
+$('groupName').onchange=e=>chooseGroup(+e.target.value)
+$('cycle').onclick=()=>chooseGroup(group()===0?1:0)
+function preset(action){
+ const j=sel('theme'),slots=saved[j].slice(),note=$('note')
+ const n=action==='new'?slots.indexOf(null):group()-2
+ if(n<0){note.textContent='已存滿三組。請選取一組更新或刪除。';return}
+ const name=$('presetName').value.trim()
+ if(action!=='delete'&&(!name||slots.some((p,i)=>i!==n&&p?.name===name))){
+  note.textContent='請輸入不同的預設名稱。';return
+ }
+ if(action!=='new'&&!confirm((action==='delete'?'刪除':'更新')+'「'+slots[n].name+'」？'))return
+ const lines=defaults().slice()
+ themeLines().forEach((line,i)=>lines[slot(i)]=line)
+ slots[n]=action==='delete'?null:{name,lines}
+ try{localStorage.setItem(storageKey(j),JSON.stringify({slots,active:slots[n]?n:null}))}
+ catch{note.textContent='無法儲存，請檢查瀏覽器設定。此次編輯仍保留。';return}
+ saved[j]=slots
+ for(const p of [...photos,...removed.map(x=>x.photo)])if(p.edits)delete p.edits[j+'-'+(n+2)]
+ chooseGroup(slots[n]?n+2:0)
+ note.textContent=slots[n]?'已儲存，下次於此瀏覽器選擇本主題時沿用。':'已刪除，其他預設保留。'
+}
+$('keep').onclick=()=>preset('new')
+$('update').onclick=()=>preset('update')
+$('restore').onclick=()=>preset('delete')
+function syncFields(active){
+ const lines=themeLines()
+ $('captions').querySelectorAll('input').forEach((f,i)=>{if(f!==active)f.value=lines[i]})
+}
 function renderCaptions(){
  const custom=sel('mode')===1,list=$('captions')
- $('captionPanel').hidden=!custom
+ $('captionPanel').hidden=sel('mode')===2
+ $('customHelp').hidden=!custom
+ $('themeTools').hidden=$('presetTools').hidden=custom
+ const j=sel('theme'),menu=$('groupName')
+ menu.replaceChildren(new Option('內建一',0),new Option('內建二',1))
+ saved[j].forEach((v,n)=>{if(v)menu.add(new Option(v.name,n+2))})
+ menu.value=group()
+ $('manage').hidden=group()<2
+ $('presetName').value=saved[j][group()-2]?.name||''
+ $('note').textContent='每個主題最多三組，限此瀏覽器。開場和結尾會依張數調整。'
  list.replaceChildren()
- if(!custom)return
+ if(sel("mode")===2)return
  photos.forEach((photo,i)=>{
   const row=document.createElement('label'),thumb=photo.im.cloneNode(),field=document.createElement('input')
   thumb.alt=''
-  field.maxLength=16;field.placeholder='輸入字幕（選填）';field.value=photo.text??''
+  field.maxLength=16;field.placeholder='輸入字幕（選填）';field.value=custom?(photo.text??''):themeLine(i)
   field.setAttribute('aria-label','第 '+(i+1)+' 張字幕')
   field.onfocus=()=>{stop();draw(i*3)}
-  field.oninput=()=>{stop();clearResult();photo.text=field.value;draw(singleCaption()?0:i*3)}
-  row.append(thumb,'第 '+(i+1)+' 張',field);list.append(row)
+  field.oninput=()=>{stop();clearResult();if(custom)photo.text=field.value
+   else{
+   if(photo.locks?.[j]!=null)photo.locks[j]=field.value
+   else (photo.edits??={})[key()]=field.value
+   syncFields(field);$('note').textContent='目前只修改這支影片。儲存預設後，下次可沿用。'}
+   draw(custom&&singleCaption()?0:i*3)}
+  row.append(thumb,'第 '+(i+1)+' 張',field)
+  const entry=document.createElement('div');entry.append(row);list.append(entry)
+  if(!custom){
+   const ops=document.createElement('div'),pin=document.createElement('button'),undo=document.createElement('button')
+   const locked=photo.locks?.[j]!=null
+   ops.className='ops';pin.textContent=locked?'解除鎖定':'鎖定';pin.setAttribute('aria-pressed',locked)
+   undo.textContent='還原單句'
+   pin.onclick=()=>{
+    stop()
+    if(locked){(photo.edits??={})[key()]=photo.locks[j];delete photo.locks[j]}
+    else (photo.locks??={})[j]=field.value
+    k=i;refresh()
+   }
+   undo.onclick=()=>{
+    stop();clearResult()
+    if(photo.locks)delete photo.locks[j]
+    if(photo.edits)delete photo.edits[key()]
+    k=i;refresh()
+   }
+   ops.append(pin,undo);entry.append(ops)
+  }
  })
 }
 $('vol').oninput=e=>{clearResult();if(source)volume.gain.value=e.target.value/100}
@@ -288,10 +411,16 @@ for(let id of ['files','replace','fresh'])$(id).onchange=async e=>{
  const append=id==='files'&&photos.length>0
  if(append&&fs.length>10-photos.length)return $('remain').textContent='還可加 '+(10-photos.length)+' 張，本次未加入，請重新選擇。'
  if(!append&&id!=='replace'&&(fs.length<3||fs.length>10))return $('remain').textContent='請一次選 3–10 張。'
- if(id==='fresh'&&!confirm('要取代目前全部照片與字幕嗎？'))return
+ if(id==='fresh'&&!confirm('請先下載上一支影片。確定換掉全部照片、清除本次字幕與成品？'+($('batchMode').selectedIndex?'這支影片的設定也會重設，已存預設不刪除。':'保留主題、配樂、比例與已存預設。')+''))return
  stop();lock(true);try{let list=[];for(let file of fs){let url=URL.createObjectURL(file);try{let {im}=await img(url),s=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),b=document.createElement('canvas');b.width=Math.max(1,Math.round(im.naturalWidth*s));b.height=Math.max(1,Math.round(im.naturalHeight*s));b.getContext('2d').drawImage(im,0,0,b.width,b.height);list.push(await img(b.toDataURL('image/jpeg',.93)))}finally{URL.revokeObjectURL(url)}}
  if(append){photos.push(...list);k=0}
- else if(id!=='replace'){removed.length=0;photos=list;k=0;$('ratio').value='a';$('mode').selectedIndex=0;$('hint').textContent='點選照片調整順序，選「自訂字幕」可逐張填寫。'}else{list[0].text=photos[k].text;photos[k]=list[0]}
+ else if(id!=='replace'){removed.length=0;photos=list;k=0;if(id==='fresh'&&$('batchMode').selectedIndex){
+ for(const id of ['theme','song','batchMode'])$(id).selectedIndex=0
+ $('zoom').checked=$('pair').checked=false;$('vol').value=70
+ for(const obj of [groups,offsets,names])for(const id in obj)delete obj[id]
+ delete cache[4];delete cache[5];$('own').value=''
+ $('ratio').value='a';$('mode').selectedIndex=0
+ }else if(id!=='fresh'){$('ratio').value='a';$('mode').selectedIndex=0;}$('hint').textContent='點選照片調整順序，選「自訂字幕」可逐張填寫。'}else{list[0].text=photos[k].text;list[0].edits=photos[k].edits;list[0].locks=photos[k].locks;photos[k]=list[0]}
  clearResult();refresh()}catch{$('msg').textContent='讀取失敗，請使用 JPG 或 PNG。'}finally{lock(false);showReady()}}
 
 function showReady(){
